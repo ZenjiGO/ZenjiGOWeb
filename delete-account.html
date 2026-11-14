@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Account or Data Deletion – ZenjiGO</title>
+  <meta name="description" content="Request deletion of your ZenjiGO rider or driver account and associated personal data, or request deletion of selected personal data.">
+  <meta name="robots" content="index,follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    .delete-hero { background: linear-gradient(160deg, var(--dark-bg) 0%, var(--deep-navy) 100%); padding: 120px 0 56px; color: #fff; }
+    .delete-content { max-width: 850px; margin: 0 auto; }
+    .delete-card { background: #fff; border: 1px solid rgba(20,40,60,.10); border-radius: 18px; box-shadow: 0 12px 36px rgba(15,35,55,.08); }
+    .delete-content h2 { color: var(--dark-bg); font-size: 1.25rem; font-weight: 700; margin: 2rem 0 .75rem; }
+    .delete-content p, .delete-content li { color: #4a5568; line-height: 1.7; }
+    .required-note { color: #687386; font-size: .9rem; }
+    .form-label { font-weight: 600; }
+    .form-control, .form-select { padding: .75rem .85rem; }
+    .notice { background: var(--sea-foam); border-left: 4px solid var(--aqua); border-radius: 0 12px 12px 0; padding: 1rem 1.1rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-zenji fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Zenji<span>GO</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="Toggle navigation" aria-controls="navMain" aria-expanded="false">
+        <i class="bi bi-list text-white fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-2"><a href="rider/login.html" class="btn btn-outline-aqua btn-sm me-2">Rider Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="delete-hero">
+    <div class="container text-center">
+      <p class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.12em;color:#8de8df">Your privacy matters</p>
+      <h1 class="fw-bold display-6 mb-3">Request Account or Data Deletion</h1>
+      <p class="mb-0 mx-auto" style="max-width:680px;color:rgba(255,255,255,.82)">Use this page to request deletion of your ZenjiGO rider or driver account and its associated personal data, even if you no longer have the app installed.</p>
+    </div>
+  </header>
+
+  <main class="section py-5">
+    <div class="container">
+      <div class="delete-content">
+        <div class="notice mb-4">
+          <strong>ZenjiGO account deletion</strong>
+          <p class="mb-0">You do not need to sign in or reinstall the app to submit a request. Complete the form below and choose “Prepare email request”. Your email application will open with the request addressed to ZenjiGO Support.</p>
+        </div>
+
+        <section class="delete-card p-4 p-md-5" aria-labelledby="request-heading">
+          <h2 id="request-heading" class="mt-0">Submit a deletion request</h2>
+          <p class="required-note">Fields marked * are required. Please provide the phone number associated with your ZenjiGO account so we can locate and verify it.</p>
+          <form id="deletionForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full name *</label>
+                <input id="fullName" name="fullName" class="form-control" autocomplete="name" required maxlength="120" placeholder="Your full name">
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email address *</label>
+                <input id="email" name="email" type="email" class="form-control" autocomplete="email" required maxlength="160" placeholder="you@example.com">
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone number linked to your account *</label>
+                <input id="phone" name="phone" type="tel" class="form-control" autocomplete="tel" required maxlength="40" placeholder="Include country code">
+              </div>
+              <div class="col-md-6">
+                <label for="accountType" class="form-label">Account type *</label>
+                <select id="accountType" name="accountType" class="form-select" required>
+                  <option value="" selected disabled>Select account type</option>
+                  <option>Rider</option>
+                  <option>Driver</option>
+                  <option>Both rider and driver</option>
+                  <option>Not sure</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="requestType" class="form-label">What would you like us to delete? *</label>
+                <select id="requestType" name="requestType" class="form-select" required>
+                  <option value="" selected disabled>Select a request</option>
+                  <option value="Delete my ZenjiGO account and all associated personal data">Delete my account and associated personal data</option>
+                  <option value="Delete selected personal data without deleting my account">Delete selected personal data only (keep my account)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="details" class="form-label">Additional details (optional)</label>
+                <textarea id="details" name="details" class="form-control" rows="4" maxlength="1500" placeholder="If requesting deletion of selected data, describe which data. Do not include passwords, OTPs, or payment card details."></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="yes" id="confirm" required>
+                  <label class="form-check-label" for="confirm">I confirm that I am the account holder or authorised to make this request. *</label>
+                </div>
+              </div>
+              <div class="col-12 d-flex flex-wrap align-items-center gap-3 mt-4">
+                <button type="submit" class="btn btn-primary-zenji"><i class="bi bi-envelope me-2"></i>Prepare email request</button>
+                <a class="text-decoration-none" href="mailto:support@zenjigo.online?subject=ZenjiGO%20Account%20or%20Data%20Deletion%20Request">Email support directly</a>
+              </div>
+            </div>
+          </form>
+          <div id="emailHelp" class="alert alert-info mt-4 d-none" role="status">If your email application did not open, send your request to <a href="mailto:support@zenjigo.online">support@zenjigo.online</a> and include your account phone number and request type.</div>
+        </section>
+
+        <section class="mt-4" aria-labelledby="process-heading">
+          <h2 id="process-heading">What happens next?</h2>
+          <ol>
+            <li>Your email request is sent to ZenjiGO Support.</li>
+            <li>We may contact you to verify that you control the account before acting on the request.</li>
+            <li>We review the request and process eligible deletion of the account and associated personal data, or the selected data you identify.</li>
+            <li>We will let you know if any information must be retained for legal, accounting, safety, fraud-prevention, dispute-resolution, or regulatory reasons.</li>
+          </ol>
+          <p>Submitting this form starts a request; it does not itself confirm that deletion has been completed. Some transaction or other records may need to be retained for the periods described in our <a href="privacy.html">Privacy Policy</a>. Data that is no longer required will be securely deleted or anonymised.</p>
+
+          <h2>Need help?</h2>
+          <p class="mb-1">ZenjiGO Support</p>
+          <p class="mb-1">Email: <a href="mailto:support@zenjigo.online">support@zenjigo.online</a></p>
+          <p class="mb-1">Phone / WhatsApp: <a href="tel:+255676891227">+255 676 891 227</a></p>
+          <p class="mb-0">Location: Zanzibar, United Republic of Tanzania</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-zenji">
+    <div class="container">
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; 2026 ZenjiGO. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> · <a href="delete-account.html">Request Account Deletion</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/site-ui.js"></script>
+  <script>
+    document.getElementById('deletionForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const value = (id) => document.getElementById(id).value.trim();
+      const subject = 'ZenjiGO Account or Data Deletion Request';
+      const body = [
+        'I am submitting a ZenjiGO data deletion request.',
+        '',
+        'Full name: ' + value('fullName'),
+        'Email: ' + value('email'),
+        'Account phone number: ' + value('phone'),
+        'Account type: ' + value('accountType'),
+        'Request: ' + value('requestType'),
+        'Additional details: ' + (value('details') || 'None'),
+        '',
+        'I confirm that I am the account holder or authorised to make this request.'
+      ].join('\n');
+      const mailto = 'mailto:support@zenjigo.online?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      document.getElementById('emailHelp').classList.remove('d-none');
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>

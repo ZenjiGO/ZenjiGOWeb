@@ -5,7 +5,7 @@ Professional, fully responsive web version of ZenjiGO for both **Riders** and **
 ## Features
 
 ### Public website
-- Home, About, Features, Contact
+- Home, About, Features, Contact, Privacy Policy, Account/Data Deletion Request
 - Coastal Zanzibar-inspired design (teal / aqua / sand palette)
 - Responsive Bootstrap 5 layout
 
@@ -127,3 +127,11 @@ These are client-side parity updates. Live API integration, OTP delivery, Google
 - Dashboard and ride history now read both API snake_case fields (`pickup_address`, `destination_address`, `ride_type`, `completed_at`) and camelCase aliases.
 - Dashboard earnings and completed-ride metrics are derived from the backend `/driver/earnings` daily rows and `/driver/rides` history response instead of expecting unsupported `today`/`ridesToday` fields.
 - Empty/error states display a dash instead of falsely reporting zero when the endpoint fails.
+
+
+## Google Play account deletion resource
+
+- Public account/data deletion request page: `https://zenjigo.online/delete-account.html`
+- Deploy the complete `ZenjiGOWeb` folder to the hosting service configured for `zenjigo.online` so this page is publicly accessible.
+- Enter `https://zenjigo.online/delete-account.html` in the Account deletion URL field in Google Play Console.
+- The page provides an external request path without requiring users to sign in or reinstall the app. Submitting the form opens the user's email application and prepares a request to `support@zenjigo.online`; support must verify and fulfil requests, including deletion of associated data, subject to disclosed legal retention. This static page does not automatically delete database records.
