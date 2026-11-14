@@ -73,7 +73,7 @@ npx serve .
 
 ```
 zenjigo-web/
-├── index.html, about.html, contact.html, features.html
+├── index.html, about.html, contact.html, features.html, privacy.html
 ├── css/style.css
 ├── js/config.js, api.js, utils.js
 ├── rider/   (login, dashboard, book, history, ride, wallet, payments, saved, parcels, tours, chat, profile)
