@@ -128,7 +128,6 @@
           <div class="fw-bold mb-2">Pay using</div>
           <div class="seg mb-3" id="methodSeg">
             <button type="button" class="method-choice active" data-m="momo"><i class="bi bi-phone mi"></i><span class="t">Mobile Money</span></button>
-            <button type="button" class="method-choice" data-m="card"><i class="bi bi-credit-card-2-front mi"></i><span class="t">Card / Bank</span></button>
           </div>
 
           <!-- Mobile money -->
@@ -387,7 +386,8 @@
     }
 
     function setMethod(m) {
-      method = m;
+      if (m !== 'momo') return; // PayGrid integration supports mobile-money collection only.
+      method = 'momo';
       document.querySelectorAll('#methodSeg .method-choice').forEach((b) => b.classList.toggle('active', b.dataset.m === m));
       $('momoPane').style.display = m === 'momo' ? '' : 'none';
       $('cardPane').style.display = m === 'card' ? '' : 'none';
@@ -404,8 +404,8 @@
       const defMomo = momo.find((m) => m.isDefault || m.is_default) || momo[0];
       if (defMomo && defMomo.accountNumber && !$('topupPhone').value) $('topupPhone').value = defMomo.accountNumber;
       if (!savedCardId && cards.length) { const dc = cards.find((m) => m.isDefault || m.is_default) || cards[0]; savedCardId = dc.id; }
-      if (!momo.length && cards.length && method === 'momo' && !$('topupPhone').value) setMethod('card');
-      if (method === 'card') { renderSavedCards(); renderPreview(); }
+      
+
     }
 
     /* ---------- wallet + history ---------- */

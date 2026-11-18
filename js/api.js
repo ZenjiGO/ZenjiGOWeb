@@ -229,7 +229,7 @@ const Api = (() => {
           amount,
           paymentMethod,
           phone,
-          provider: 'snippe',
+          provider: 'paygrid',
           ...(extra && typeof extra === 'object' ? extra : {})
         }
       }),
