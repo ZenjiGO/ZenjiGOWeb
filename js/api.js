@@ -159,14 +159,27 @@ const Api = (() => {
         body: { phone, email, code, ...(typeof profile === 'string' ? (profile ? { fullName: profile } : {}) : profile) },
         auth: false
       }),
+    /** Rider sign-in: pass ONLY a phone (code by SMS) or ONLY an email (code by email). Passing both = sign-up. */
+    sendRiderLoginOtp: ({ phone, email }) =>
+      data('POST', '/auth/rider/send-otp', { body: phone ? { phone } : { email: String(email).trim().toLowerCase() }, auth: false }),
+    verifyRiderLoginOtp: ({ phone, email, code }) =>
+      data('POST', '/auth/rider/verify-otp', { body: phone ? { phone, code } : { email: String(email).trim().toLowerCase(), code }, auth: false }),
+    /** Driver sign-in by phone (SMS) or email. */
+    sendDriverLoginOtp: ({ phone, email }) =>
+      data('POST', '/auth/driver/send-otp', { body: phone ? { phone, purpose: 'login' } : { email: String(email).trim().toLowerCase(), purpose: 'login' }, auth: false }),
     sendDriverOtp: (phone, email, purpose = 'login') =>
       data('POST', '/auth/driver/send-otp', { body: { phone, email, purpose }, auth: false }),
     sendDriverRegistrationOtp: (email) =>
       data('POST', '/auth/driver/send-email-otp', { body: { email, purpose: 'driver_registration' }, auth: false }),
     verifyDriverRegistrationOtp: (email, code) =>
       data('POST', '/auth/driver/verify-otp', { body: { target: email, code, purpose: 'driver_registration' }, auth: false }),
+    /** Driver registration: verify the phone number by SMS. */
+    sendDriverPhoneOtp: (phone) =>
+      data('POST', '/auth/driver/send-phone-otp', { body: { phone }, auth: false }),
+    verifyDriverPhoneOtp: (phone, code) =>
+      data('POST', '/auth/driver/verify-otp', { body: { target: phone, code, purpose: 'driver_registration_phone' }, auth: false }),
     loginDriver: (phone, email, code) =>
-      data('POST', '/auth/driver/login', { body: { phone, email, code }, auth: false }),
+      data('POST', '/auth/driver/login', { body: phone ? { phone, code } : { email: String(email).trim().toLowerCase(), code }, auth: false }),
     refresh: (refreshToken) =>
       data('POST', '/auth/refresh', { body: { refreshToken }, auth: false }),
     logout: () => request('POST', '/auth/logout').finally(clearTokens)
@@ -177,6 +190,8 @@ const Api = (() => {
     me: () => data('GET', '/rider/me'),
     sendEmailChangeOtp: (email) => data('POST', '/rider/email-change/send-otp', { body: { email: String(email).trim().toLowerCase() } }),
     verifyEmailChangeOtp: (email, code) => data('POST', '/rider/email-change/verify-otp', { body: { email: String(email).trim().toLowerCase(), code: String(code).trim() } }),
+    sendPhoneChangeOtp: (phone) => data('POST', '/rider/phone-change/send-otp', { body: { phone } }),
+    verifyPhoneChangeOtp: (phone, code) => data('POST', '/rider/phone-change/verify-otp', { body: { phone, code: String(code).trim() } }),
     updateMe: (body) => data('PATCH', '/rider/me', { body }),
     /** Upload a profile image (same endpoint the app uses: POST /upload, field "file"). Returns the hosted URL. */
     uploadPhoto: async (file) => {

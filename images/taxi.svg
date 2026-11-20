@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Taxi sedan">
+<defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45B9E8"/><stop offset="1" stop-color="#0A6FA0"/></linearGradient>
+<radialGradient id="ts" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#06283A" stop-opacity=".4"/><stop offset="1" stop-color="#06283A" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="240" cy="258" rx="205" ry="16" fill="url(#ts)"/>
+<path d="M36 206 C36 176 52 168 84 162 L134 112 C146 100 160 94 178 94 H306 C326 94 340 100 352 114 L388 160 C420 164 444 172 444 204 V222 H36Z" fill="url(#t1)"/>
+<path d="M150 118 C158 108 168 106 180 106 H226 V158 H122Z" fill="#CDEFFC"/><path d="M240 106 H304 C316 106 324 110 332 120 L362 158 H240Z" fill="#CDEFFC"/>
+<rect x="226" y="106" width="14" height="52" fill="#0A6FA0"/>
+<rect x="224" y="76" width="64" height="20" rx="6" fill="#F7C65C"/><text x="256" y="91" font-size="12" font-family="Arial" font-weight="800" text-anchor="middle" fill="#10242D">TAXI</text>
+<path d="M36 206h408v16H36z" fill="#073B4C" opacity=".4"/>
+<rect x="414" y="178" width="30" height="16" rx="6" fill="#FFF3B0"/><rect x="36" y="180" width="22" height="14" rx="5" fill="#E94F4F"/>
+<rect x="252" y="170" width="38" height="6" rx="3" fill="#fff" opacity=".7"/>
+<g fill="#10242D"><circle cx="124" cy="224" r="36"/><circle cx="356" cy="224" r="36"/></g><g fill="#dbe6ea"><circle cx="124" cy="224" r="16"/><circle cx="356" cy="224" r="16"/></g>
+<g fill="#9db4bd"><circle cx="124" cy="224" r="5"/><circle cx="356" cy="224" r="5"/></g>
+</svg>

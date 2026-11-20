@@ -51,7 +51,13 @@
             </div>
             <div class="mb-3">
               <label class="form-label small fw-semibold" for="phone">Phone</label>
-              <input type="text" id="phone" class="form-control" readonly>
+              <div class="input-group"><input type="text" id="phone" class="form-control" readonly><button type="button" class="btn btn-outline-secondary" id="btnChangePhone"><i class="bi bi-pencil me-1"></i>Change</button></div>
+              <div id="phoneChange" class="d-none mt-2 p-3 rounded-3" style="background:var(--zj-surface-2,rgba(0,143,145,.08))">
+                <label class="form-label small fw-semibold" for="newPhone">New phone number</label>
+                <div class="input-group mb-2"><select id="newCountry" class="form-select" style="max-width:130px"></select><input type="tel" id="newPhone" class="form-control" placeholder="6XX XXX XXX"><button type="button" class="btn btn-outline-success" id="btnPhoneSend">Send SMS</button></div>
+                <div class="input-group d-none" id="phoneCodeRow"><input id="phoneCode" class="form-control" inputmode="numeric" maxlength="8" placeholder="SMS code" autocomplete="one-time-code"><button type="button" class="btn btn-primary-zenji" id="btnPhoneVerify">Verify &amp; save</button></div>
+                <div class="form-text">We text a code to the new number before changing it.</div>
+              </div>
               <div class="form-text">Phone cannot be changed here</div>
             </div>
             <div class="mb-3">
@@ -254,6 +260,28 @@
     function logoutConfirm() { bootstrap.Modal.getOrCreateInstance($('logoutModal')).show(); }
     $('btnLogoutYes').addEventListener('click', () => { if (typeof window.logout === 'function') window.logout(); });
   </script>
-  <script src="../js/rider-ui.js"></script>
+  <script src="../js/rider-ui.js">
+    /* ---- Phone change (SMS verified) ---- */
+    (function () {
+      if (typeof fillCountrySelect === 'function') fillCountrySelect(document.getElementById('newCountry'), '+255');
+      const $$ = (id) => document.getElementById(id); let pending = '';
+      $$('btnChangePhone').addEventListener('click', () => $$('phoneChange').classList.toggle('d-none'));
+      $$('btnPhoneSend').addEventListener('click', async () => {
+        const local = $$('newPhone').value.replace(/\D/g, '');
+        if (local.replace(/^0+/, '').length < 7) { showToast('Enter a valid phone number', 'error'); return; }
+        const btn = $$('btnPhoneSend'); setLoading(btn, true);
+        try { pending = buildPhone($$('newCountry').value, $$('newPhone').value.trim()); await Api.rider.sendPhoneChangeOtp(pending); $$('phoneCodeRow').classList.remove('d-none'); showToast('Code sent by SMS'); }
+        catch (e) { showToast(e.message || 'Could not send the code', 'error'); }
+        finally { setLoading(btn, false); }
+      });
+      $$('btnPhoneVerify').addEventListener('click', async () => {
+        const code = $$('phoneCode').value.trim(); if (!code) { showToast('Enter the SMS code', 'error'); return; }
+        const btn = $$('btnPhoneVerify'); setLoading(btn, true);
+        try { const me = await Api.rider.verifyPhoneChangeOtp(pending, code); $$('phone').value = (me && me.phone) || pending; $$('phoneChange').classList.add('d-none'); $$('phoneCode').value = ''; $$('phoneCodeRow').classList.add('d-none'); showToast('Phone number updated'); }
+        catch (e) { showToast(e.message || 'Verification failed', 'error'); }
+        finally { setLoading(btn, false); }
+      });
+    })();
+  </script>
 </body>
 </html>

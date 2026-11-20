@@ -1,198 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rider Login – ZenjiGO</title>
+  <title>Rider sign in – ZenjiGO</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06283A">
+  <link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body>
-  <!-- Mirrors the mobile rider login: Email → Phone (+ country) → Email OTP → Dashboard -->
-  <div class="auth-page">
-    <div class="auth-card">
-      <div class="logo">Zenji<span>GO</span></div>
-      <h1 class="h4 text-center fw-bold mb-1" id="titleText">Welcome Back</h1>
-      <p class="text-center text-muted mb-4" id="subtitleText">Sign in with your email to continue</p>
+  <div class="auth-split">
+    <aside class="auth-aside">
+      <a class="brand" href="../index.html">Zenji<span>GO</span></a>
+      <div><h2>Your ride is one tap away.</h2><p>Sign in with your phone number. We text you a one-time code, then you can book boda, bajaji and taxi rides across Zanzibar.</p><ul><li><i class="bi bi-shield-check"></i>Secure SMS verification</li><li><i class="bi bi-geo-alt"></i>Live driver tracking</li><li><i class="bi bi-key"></i>Private trip PIN for every ride</li></ul><img class="art" src="../images/bajaji.svg" alt=""></div>
+      <small style="opacity:.7">&copy; ZenjiGO &middot; Zanzibar</small>
+    </aside>
+    <main class="auth-main"><div class="auth-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3"><a class="back" href="../index.html" style="margin:0"><i class="bi bi-arrow-left"></i> Back to website</a>
+        <button type="button" class="zenji-theme-toggle" data-theme-btn aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button></div>
 
-      <div id="stepDetails">
-        <div class="mb-3">
-          <label class="form-label small fw-semibold" for="email">Email address</label>
-          <div class="input-group">
-            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-            <input type="email" id="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
-          </div>
-        </div>
-        <div class="mb-3">
+      <section id="stepDetails">
+        <h1>Welcome back</h1>
+        <p class="lead-sm">Sign in with a one-time code. No password needed.</p>
+        <div class="seg" role="tablist"><button type="button" class="active" id="tabPhone" role="tab"><i class="bi bi-phone"></i> Phone (SMS)</button><button type="button" id="tabEmail" role="tab"><i class="bi bi-envelope"></i> Email</button></div>
+        <div id="boxPhone" class="mb-3">
           <label class="form-label small fw-semibold" for="phone">Phone number</label>
-          <div class="input-group">
-            <select id="countryCode" class="form-select" style="max-width:140px" aria-label="Country code"></select>
-            <input type="tel" id="phone" class="form-control" placeholder="6XX XXX XXX" inputmode="numeric" autocomplete="tel-national">
-          </div>
-          <div class="form-text">Enter number without country code. Leading 0 is OK.</div>
+          <div class="input-group"><select id="countryCode" class="form-select" style="max-width:150px" aria-label="Country code"></select>
+            <input type="tel" id="phone" class="form-control" placeholder="6XX XXX XXX" inputmode="tel" autocomplete="tel-national"></div>
+          <div class="form-text">We will text a 6-digit code to this number. A leading 0 is fine.</div>
         </div>
-        <button class="btn btn-primary-zenji w-100" id="btnSendOtp" type="button">
-          <i class="bi bi-envelope-check me-1"></i>Send OTP
-        </button>
-        <p class="text-center small text-muted mt-3 mb-0">
-          Don't have an account? <a href="register.html" class="text-teal fw-semibold">Sign Up</a>
-        </p>
-      </div>
-
-      <div id="stepOtp" class="d-none">
-        <div class="mb-3">
-          <label class="form-label small fw-semibold" for="otp">Enter the 6-digit OTP</label>
-          <input type="text" id="otp" class="form-control text-center fs-4" maxlength="6" placeholder="••••••" inputmode="numeric" autocomplete="one-time-code">
+        <div id="boxEmail" class="mb-3 d-none">
+          <label class="form-label small fw-semibold" for="email">Email address</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-envelope"></i></span><input type="email" id="email" class="form-control" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="form-text">We will email a 6-digit code to this address.</div>
         </div>
-        <p class="small text-muted" id="countdownWrap"></p>
-        <button class="btn btn-primary-zenji w-100 mb-2" id="btnVerify" type="button">
-          <i class="bi bi-check-circle me-1"></i>Verify &amp; Continue
-        </button>
-        <button class="btn btn-link w-100 text-muted" id="btnResend" type="button" disabled>Resend OTP</button>
-        <button class="btn btn-link w-100 text-muted" id="btnChange" type="button">Change number</button>
-      </div>
+        <button class="btn btn-primary-zenji w-100" id="btnSend" type="button"><i class="bi bi-send me-2"></i><span id="sendLabel">Send code by SMS</span></button>
+        <p class="text-center small mt-4 mb-0" style="color:var(--zj-muted)">New to ZenjiGO? <a href="register.html" class="fw-semibold">Create an account</a><br>
+          <a href="../driver/login.html">Driver sign in</a></p>
+      </section>
 
-      <hr class="my-4">
-      <p class="text-center small text-muted mb-0">
-        Are you a driver? <a href="../driver/login.html" class="text-teal fw-semibold">Driver login</a><br>
-        <a href="../index.html" class="text-muted">← Back to website</a>
-      </p>
-    </div>
+      <section id="stepOtp" class="d-none">
+        <h1>Enter your code</h1>
+        <p class="lead-sm" id="otpHint"></p>
+        <div class="sms-note"><i class="bi bi-info-circle"></i><span id="otpNote"></span></div>
+        <div id="otpRow" aria-label="Verification code"></div>
+        <button class="btn btn-primary-zenji w-100 mb-2" id="btnVerify" type="button"><i class="bi bi-check2-circle me-2"></i>Verify &amp; sign in</button>
+        <div class="d-flex justify-content-between"><button class="btn btn-link px-0" id="btnResend" type="button" disabled>Resend code</button><button class="btn btn-link px-0" id="btnChange" type="button" style="color:var(--zj-muted)">Change number or email</button></div>
+      </section>
+    </div></main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/config.js"></script>
   <script src="../js/api.js"></script>
   <script src="../js/utils.js"></script>
+  <script src="../js/auth-ui.js"></script>
+  <script src="../js/pub.js"></script>
   <script>
-    /* Exact mobile rider login contract:
-       POST /auth/rider/send-otp  { phone, email }
-       POST /auth/rider/verify-otp { phone, email, code }
-    */
+    /* Same contract as the rider mobile app:
+       POST /auth/rider/send-otp + /auth/rider/verify-otp
+       with ONLY a phone (SMS code) or ONLY an email (email code). */
     fillCountrySelect(document.getElementById('countryCode'), '+255');
-
     const $ = (id) => document.getElementById(id);
-    let currentPhone = '';
-    let currentEmail = '';
-    let countdownTimer = null;
-    let countdown = 0;
+    let mode = 'phone', target = '', stopTimer = null;
+    const otp = AuthUI.OtpBoxes($('otpRow'), { onComplete: () => verifyOtp(), onEnter: () => verifyOtp() });
 
-    function phoneValue() {
-      return buildPhone($('countryCode').value, $('phone').value.trim());
+    function setMode(m) {
+      mode = m;
+      $('tabPhone').classList.toggle('active', m === 'phone'); $('tabEmail').classList.toggle('active', m === 'email');
+      $('boxPhone').classList.toggle('d-none', m !== 'phone'); $('boxEmail').classList.toggle('d-none', m !== 'email');
+      $('sendLabel').textContent = m === 'phone' ? 'Send code by SMS' : 'Send code by email';
     }
+    $('tabPhone').addEventListener('click', () => setMode('phone'));
+    $('tabEmail').addEventListener('click', () => setMode('email'));
 
-    function startCountdown(sec) {
-      countdown = sec || 60;
-      const wrap = $('countdownWrap');
-      const btn = $('btnResend');
-      btn.disabled = true;
-      clearInterval(countdownTimer);
-      const tick = () => {
-        if (countdown <= 0) {
-          clearInterval(countdownTimer);
-          wrap.textContent = '';
-          btn.disabled = false;
-          btn.textContent = 'Resend OTP';
-          return;
-        }
-        wrap.textContent = 'Resend in ' + countdown + ' s';
-        btn.textContent = 'Resend in ' + countdown + ' s';
-        countdown--;
-      };
-      tick();
-      countdownTimer = setInterval(tick, 1000);
-    }
-
-    function showOtpStep() {
-      $('stepDetails').classList.add('d-none');
-      $('stepOtp').classList.remove('d-none');
-      $('titleText').textContent = 'Verify OTP';
-      $('subtitleText').textContent = 'Enter the verification code sent to ' + currentEmail;
-      $('otp').value = '';
-      $('otp').focus();
-    }
-
-    function showDetailsStep() {
-      $('stepOtp').classList.add('d-none');
-      $('stepDetails').classList.remove('d-none');
-      $('titleText').textContent = 'Welcome Back';
-      $('subtitleText').textContent = 'Sign in with your email to continue';
-      clearInterval(countdownTimer);
-      $('countdownWrap').textContent = '';
-    }
-
-    async function sendOtp() {
-      const email = $('email').value.trim().toLowerCase();
-      const phone = phoneValue();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast('Enter a valid email address', 'error');
-        return;
+    function readTarget() {
+      if (mode === 'phone') {
+        const digits = String($('phone').value || '').replace(/\D/g, '').replace(/^0+/, '');
+        if (digits.length < 7) { showToast('Enter a valid phone number', 'error'); return null; }
+        return buildPhone($('countryCode').value, $('phone').value.trim());
       }
-      const localDigits = String($('phone').value || '').replace(/\D/g, '');
-      if (localDigits.replace(/^0/, '').length < 7) {
-        showToast('Enter a valid phone number', 'error');
-        return;
-      }
-      const btn = $('btnSendOtp');
-      setLoading(btn, true);
+      const e = $('email').value.trim().toLowerCase();
+      if (!AuthUI.isEmail(e)) { showToast('Enter a valid email address', 'error'); return null; }
+      return e;
+    }
+
+    function showOtp() {
+      $('stepDetails').classList.add('d-none'); $('stepOtp').classList.remove('d-none');
+      $('otpHint').textContent = mode === 'phone' ? 'We sent a 6-digit code by SMS to ' + target : 'We sent a 6-digit code to ' + target;
+      $('otpNote').textContent = mode === 'phone' ? 'SMS can take a few seconds. Never share this code with anyone, including ZenjiGO staff.' : 'Check your inbox and spam folder. Never share this code with anyone.';
+      otp.clear(); if (mode === 'phone') otp.listenSms();
+      if (stopTimer) stopTimer(); stopTimer = AuthUI.Countdown($('btnResend'), 'Resend code', 60);
+    }
+
+    async function send(isResend) {
+      const t = isResend ? target : readTarget(); if (!t) return;
+      const btn = isResend ? $('btnResend') : $('btnSend'); if (!isResend) setLoading(btn, true); else btn.disabled = true;
       try {
-        await Api.auth.sendRiderOtp(phone, email);
-        currentPhone = phone;
-        currentEmail = email;
-        showOtpStep();
-        startCountdown(60);
-        showToast('OTP sent successfully');
+        await Api.auth.sendRiderLoginOtp(mode === 'phone' ? { phone: t } : { email: t });
+        target = t;
+        if (isResend) { otp.clear(); if (stopTimer) stopTimer(); stopTimer = AuthUI.Countdown($('btnResend'), 'Resend code', 60); showToast('A new code was sent'); }
+        else { showOtp(); showToast(mode === 'phone' ? 'Code sent by SMS' : 'Code sent to your email'); }
       } catch (e) {
-        showToast(e.message || 'Could not send OTP', 'error');
-      } finally {
-        setLoading(btn, false);
-      }
+        showToast(e.message || 'Could not send the code', 'error'); if (isResend) btn.disabled = false;
+      } finally { if (!isResend) setLoading(btn, false); }
     }
 
     async function verifyOtp() {
-      const code = $('otp').value.trim();
-      if (!/^\d{6}$/.test(code)) {
-        showToast('Enter the 6-digit OTP', 'error');
-        return;
-      }
-      const btn = $('btnVerify');
-      setLoading(btn, true);
+      const code = otp.value();
+      if (!/^\d{6}$/.test(code)) { showToast('Enter the 6-digit code', 'error'); return; }
+      const btn = $('btnVerify'); setLoading(btn, true);
       try {
-        const data = await Api.auth.verifyRiderOtp(currentPhone, currentEmail, code);
+        const data = await Api.auth.verifyRiderLoginOtp({ phone: mode==='phone'?target:undefined, email: mode==='email'?target:undefined, code });
         Api.saveTokens(data, 'rider');
+        otp.stopListening();
         location.href = 'dashboard.html';
       } catch (e) {
-        showToast(e.message || 'Verification failed', 'error');
-      } finally {
-        setLoading(btn, false);
-      }
+        otp.error(); otp.clear(); showToast(e.message || 'Verification failed', 'error');
+      } finally { setLoading(btn, false); }
     }
 
-    $('btnSendOtp').addEventListener('click', sendOtp);
+    $('btnSend').addEventListener('click', () => send(false));
     $('btnVerify').addEventListener('click', verifyOtp);
-    $('btnResend').addEventListener('click', async () => {
-      if (!currentPhone || !currentEmail) return;
-      const btn = $('btnResend');
-      btn.disabled = true;
-      try {
-        await Api.auth.sendRiderOtp(currentPhone, currentEmail);
-        startCountdown(60);
-        showToast('OTP sent successfully');
-      } catch (e) {
-        showToast(e.message || 'Could not resend', 'error');
-        btn.disabled = false;
-      }
-    });
-    $('btnChange').addEventListener('click', showDetailsStep);
-    $('otp').addEventListener('keydown', (e) => { if (e.key === 'Enter') verifyOtp(); });
-    $('phone').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendOtp(); });
-    $('email').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('phone').focus(); });
-
+    $('btnResend').addEventListener('click', () => send(true));
+    $('btnChange').addEventListener('click', () => { otp.stopListening(); if (stopTimer) stopTimer(); $('stepOtp').classList.add('d-none'); $('stepDetails').classList.remove('d-none'); });
+    $('phone').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(false); });
+    $('email').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(false); });
     if (Api.isLoggedIn() && Api.getRole() === 'rider') location.href = 'dashboard.html';
   </script>
-  <script src="../js/i18n.js"></script>
-  <script src="../js/rider-ui.js"></script>
 </body>
 </html>

@@ -125,6 +125,15 @@
           </div>
 
           <div class="col-12">
+            <label class="form-label small fw-semibold">Phone verification code (SMS) *</label>
+            <div class="input-group">
+              <input name="phoneOtpCode" class="form-control" required inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code sent by SMS">
+              <button type="button" class="btn btn-outline-secondary" id="btnPhoneOtp" onclick="sendPhoneRegOtp()">Send SMS</button><button type="button" class="btn btn-outline-success" id="btnVerifyPhoneOtp" onclick="verifyPhoneRegOtp()">Verify</button>
+            </div>
+            <div class="form-text">We text a 6-digit code to the phone number entered above.</div><div id="phoneOtpStatus" class="form-text text-warning">Phone not verified yet. Verify your phone number to continue to Step 2.</div>
+          </div>
+
+          <div class="col-12">
             <label class="form-label small fw-semibold">Email verification code *</label>
             <div class="input-group">
               <input name="emailOtpCode" class="form-control" required placeholder="Enter OTP sent to your email">
@@ -203,6 +212,7 @@
 
     fillCountrySelect(document.getElementById('countryCode'), '+255');
     let registrationOtpVerified = false;
+    let phoneOtpVerified = false, verifiedPhoneValue = '';
     const registrationEmailInput = document.querySelector('[name="email"]');
     const registrationOtpInput = document.querySelector('[name="emailOtpCode"]');
     function resetRegistrationOtpVerification() {
@@ -211,6 +221,14 @@
       const status = document.getElementById('registrationOtpStatus');
       if (status) { status.textContent = 'Email not verified yet.'; status.className = 'form-text text-warning'; }
     }
+    function currentPhone() { return buildPhone(document.getElementById('countryCode').value, document.getElementById('phoneLocal').value.trim()); }
+    function resetPhoneVerification() {
+      phoneOtpVerified = false; verifiedPhoneValue = '';
+      const st = document.getElementById('phoneOtpStatus');
+      if (st) { st.textContent = 'Phone not verified yet.'; st.className = 'form-text text-warning'; }
+    }
+    document.getElementById('phoneLocal').addEventListener('input', resetPhoneVerification);
+    document.getElementById('countryCode').addEventListener('change', resetPhoneVerification);
     registrationEmailInput.addEventListener('input', resetRegistrationOtpVerification);
     registrationOtpInput.addEventListener('input', resetRegistrationOtpVerification);
     
@@ -268,7 +286,7 @@
       const panelNodes=panelNames.map((title,i)=>{const p=document.createElement('section');p.className='driver-step-panel'+(i===0?' active':'');p.dataset.step=String(i);const h=document.createElement('h5');h.className='fw-bold mb-3';h.textContent=title;p.appendChild(h);const r=document.createElement('div');r.className='row g-3';p.appendChild(r);row.appendChild(p);panels.push(r);return p;});
       const stepFor=el=>{
         const names=Array.from(el.querySelectorAll('[name]')).map(x=>x.name);
-        if(names.some(n=>['fullName','phoneLocal','email','nationalId','homeAddress','emailOtpCode'].includes(n)))return 0;
+        if(names.some(n=>['fullName','phoneLocal','email','nationalId','homeAddress','emailOtpCode','phoneOtpCode'].includes(n)))return 0;
         if(names.some(n=>['vehicleType','plateNumber','vehicleMake','vehicleModel','vehicleColor','modelYear'].includes(n)))return 1;
         if(el.querySelector('.document-section-heading')||names.some(n=>['license','nationalIdFile','insurance','driverPhoto','vehiclePhotos'].includes(n)))return 2;
         return 3;
@@ -293,16 +311,38 @@
       document.getElementById('driverPrev').addEventListener('click',()=>{if(current>0){current--;render();}});
       document.getElementById('driverNext').addEventListener('click',()=>{
         if(current===0||current===1){const fields=Array.from(panelNodes[current].querySelectorAll('input,select')).filter(x=>x.required);for(const f of fields){if(!f.reportValidity())return;}}
+        if(current===0&&(!phoneOtpVerified||verifiedPhoneValue!==currentPhone())){showToast('Verify your phone number by SMS in Step 1 before continuing.','error');document.querySelector('[name="phoneOtpCode"]').focus();return;}
         if(current===0&&!registrationOtpVerified){showToast('Complete email OTP verification in Step 1 before continuing.','error');document.querySelector('[name="emailOtpCode"]').focus();return;}
         if(current===2){
           const req=Array.from(panelNodes[2].querySelectorAll('input[required]'));
           for(const f of req){if(f.type==='file'&&!f.files.length){f.reportValidity();return;}if(f.type==='date'&&(!f.value||f.value<new Date().toISOString().slice(0,10))){f.setCustomValidity('Enter a valid future expiry date.');f.reportValidity();f.setCustomValidity('');return;}}
-          if(!registrationOtpVerified){showToast('Verify your email OTP before continuing.','error');return;}
+          if(!registrationOtpVerified||!phoneOtpVerified){showToast('Verify your phone (SMS) and email codes before continuing.','error');return;}
         }
         if(current<3){current++;render();}else form.requestSubmit();
       });
       render();
     })();
+
+    async function sendPhoneRegOtp() {
+      const local = document.getElementById('phoneLocal').value.replace(/\D/g, '');
+      if (local.replace(/^0+/, '').length < 7) { showToast('Enter a valid phone number first', 'error'); return; }
+      const btn = document.getElementById('btnPhoneOtp'); setLoading(btn, true);
+      try { await Api.auth.sendDriverPhoneOtp(currentPhone()); showToast('Verification code sent by SMS'); }
+      catch (e) { showToast(e.message || 'Could not send the SMS code', 'error'); }
+      finally { setLoading(btn, false); }
+    }
+    async function verifyPhoneRegOtp() {
+      const code = document.querySelector('[name="phoneOtpCode"]').value.trim();
+      if (!code) { showToast('Enter the SMS code first.', 'error'); return; }
+      const btn = document.getElementById('btnVerifyPhoneOtp'); setLoading(btn, true);
+      try {
+        await Api.auth.verifyDriverPhoneOtp(currentPhone(), code);
+        phoneOtpVerified = true; verifiedPhoneValue = currentPhone();
+        const st = document.getElementById('phoneOtpStatus'); if (st) { st.textContent = 'Phone number verified.'; st.className = 'form-text text-success'; }
+        showToast('Phone number verified.');
+      } catch (e) { phoneOtpVerified = false; showToast(e.message || 'SMS code verification failed.', 'error'); }
+      finally { setLoading(btn, false); }
+    }
 
     async function sendRegOtp() {
       const email = document.querySelector('[name="email"]').value.trim().toLowerCase();
@@ -342,7 +382,7 @@
         vehicleModel: form.vehicleModel.value.trim(),
         vehicleColor: form.vehicleColor.value.trim(),
         modelYear: form.modelYear.value || '',
-        emailOtpCode: form.emailOtpCode.value.trim(), expires_license: form.licenseExpiry.value, expires_nationalId: form.nationalIdExpiry.value, expires_insurance: form.insuranceExpiry.value
+        emailOtpCode: form.emailOtpCode.value.trim(), phoneOtpCode: form.phoneOtpCode.value.trim(), expires_license: form.licenseExpiry.value, expires_nationalId: form.nationalIdExpiry.value, expires_insurance: form.insuranceExpiry.value
       };
 
       const files = {

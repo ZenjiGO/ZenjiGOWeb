@@ -24,7 +24,7 @@
   </style>
 </head>
 <body>
-  <!-- Mirrors mobile SignupScreen personal step + email OTP (same fields & API). -->
+  <!-- Mirrors mobile SignupScreen: details + SMS phone verification (same fields & API). -->
   <main class="rider-register-shell">
     <section class="rider-register-card">
       <div class="d-flex align-items-center justify-content-between mb-2">
@@ -40,7 +40,7 @@
           <div class="register-mark"><i class="bi bi-person-vcard"></i></div>
           <div>
             <h2 class="h6 fw-bold mb-1">Personal Details</h2>
-            <p class="text-muted small mb-0">Full name, phone, email, island and region / area — then verify with an email OTP.</p>
+            <p class="text-muted small mb-0">Full name, phone, email, island and region / area — then verify your phone number with an SMS code.</p>
           </div>
         </div>
         <form id="registerForm" novalidate>
@@ -57,7 +57,7 @@
               <select id="countryCode" class="form-select" style="max-width:130px" aria-label="Country calling code"></select>
               <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required placeholder="6XX XXX XXX">
             </div>
-            <div class="form-text">Leading 0 is OK. Use the number you will keep for rides.</div>
+            <div class="form-text">Leading 0 is OK. We will verify it with an SMS code.</div>
           </div>
           <div class="mb-3">
             <label class="form-label field-label" for="email">Email <span class="text-danger">*</span></label>
@@ -65,7 +65,7 @@
               <span class="input-group-text"><i class="bi bi-envelope"></i></span>
               <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="190" required placeholder="you@example.com">
             </div>
-            <div class="form-text">OTP is sent to this email (same as the app).</div>
+            <div class="form-text">We use your email for receipts and account notices.</div>
           </div>
           <div class="mb-3">
             <label class="form-label field-label" for="island">Island <span class="text-danger">*</span></label>
@@ -84,7 +84,7 @@
             <div class="form-text">Same places search as the app “Region / Area” field.</div>
           </div>
           <button type="submit" class="btn btn-primary-zenji register-submit w-100" id="btnSendOtp">
-            <i class="bi bi-envelope-check me-2"></i>Continue with email OTP
+            <i class="bi bi-chat-dots me-2"></i>Send SMS verification code
           </button>
         </form>
       </div>
@@ -93,8 +93,8 @@
         <div class="register-intro">
           <div class="register-mark"><i class="bi bi-shield-lock"></i></div>
           <div>
-            <h2 class="h6 fw-bold mb-1">Verify your email</h2>
-            <p class="text-muted small mb-0">Enter the one-time code sent to <strong id="displayEmail"></strong>.</p>
+            <h2 class="h6 fw-bold mb-1">Verify your phone number</h2>
+            <p class="text-muted small mb-0">Enter the 6-digit code we sent by SMS to <strong id="displayEmail"></strong>.</p>
           </div>
         </div>
         <form id="otpForm">
@@ -201,7 +201,7 @@
       try {
         await Api.auth.sendRiderOtp(details.phone, details.email);
         Object.assign(registration, details);
-        $('displayEmail').textContent = details.email;
+        $('displayEmail').textContent = details.phone;
         $('stepDetails').classList.add('d-none');
         $('stepOtp').classList.remove('d-none');
         $('otp').value = '';

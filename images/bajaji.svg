@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Bajaji three-wheeler">
+<defs><linearGradient id="j1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD36E"/><stop offset="1" stop-color="#F39A5A"/></linearGradient>
+<radialGradient id="js" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#06283A" stop-opacity=".35"/><stop offset="1" stop-color="#06283A" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="240" cy="266" rx="190" ry="16" fill="url(#js)"/>
+<path d="M120 214 V128 C120 88 160 62 214 62 H312 C352 62 372 90 376 130 L388 214Z" fill="url(#j1)"/>
+<path d="M120 128 C120 96 156 78 204 78 H236 V150 H120Z" fill="#073B4C"/>
+<path d="M248 78 H312 C336 78 352 94 356 120 V150 H248Z" fill="#B7E7F2"/>
+<path d="M248 78 H312 C336 78 352 94 356 120" fill="none" stroke="#10242D" stroke-width="6"/>
+<rect x="128" y="62" width="250" height="14" rx="7" fill="#10242D"/>
+<rect x="132" y="170" width="112" height="44" rx="12" fill="#073B4C" opacity=".92"/><rect x="150" y="150" width="76" height="30" rx="10" fill="#10242D"/>
+<circle cx="188" cy="116" r="18" fill="#F4C9A0"/><path d="M168 112c2-20 36-22 40 0z" fill="#10242D"/>
+<rect x="268" y="150" width="82" height="64" rx="14" fill="#E6F4F1"/><circle cx="298" cy="136" r="14" fill="#F4C9A0"/><path d="M284 130c2-14 28-14 30 0z" fill="#6b3f25"/>
+<path d="M376 130 L430 164 L404 214 L388 214Z" fill="#F39A5A"/><circle cx="414" cy="166" r="9" fill="#FFF3B0"/>
+<g fill="#10242D"><circle cx="156" cy="226" r="34"/><circle cx="352" cy="226" r="34"/><circle cx="430" cy="232" r="26"/></g>
+<g fill="#cdd9de"><circle cx="156" cy="226" r="14"/><circle cx="352" cy="226" r="14"/><circle cx="430" cy="232" r="11"/></g>
+<rect x="196" y="196" width="60" height="14" rx="4" fill="#fff"/><text x="226" y="207" font-size="11" font-family="Arial" font-weight="700" fill="#10242D" text-anchor="middle">ZNZ 204</text>
+</svg>

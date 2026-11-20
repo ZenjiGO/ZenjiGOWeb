@@ -8,28 +8,26 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <meta name="theme-color" content="#06283A">
 </head>
-<body>
-  <nav class="navbar navbar-expand-lg navbar-zenji fixed-top">
+<body class="pub">
+    <nav class="navbar navbar-expand-lg pub-nav solid" aria-label="Main">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Zenji<span>GO</span></a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
-        <i class="bi bi-list text-white fs-3"></i>
-      </button>
+      <a class="brand" href="index.html"><img src="assets/img/zenjigo-icon.png" alt="">Zenji<span>GO</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
       <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-          <li class="nav-item ms-lg-2"><a href="rider/login.html" class="btn btn-outline-aqua btn-sm me-2">Rider Login</a></li>
-          <li class="nav-item"><a href="driver/login.html" class="btn btn-aqua btn-sm">Driver Login</a></li>
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="features.html">Features</a></li><li class="nav-item"><a class="nav-link active" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <button class="theme-btn" type="button" data-theme-btn aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+          <a href="rider/login.html" class="btn btn-ghost btn-sm">Rider sign in</a>
+          <a href="driver/login.html" class="btn-pub primary" style="padding:.5rem 1.15rem;font-size:.92rem">Drive with us</a>
+        </div>
       </div>
     </div>
   </nav>
-
-  <section class="hero" style="padding:110px 0 60px;">
+<section class="hero" style="padding:110px 0 60px;">
     <div class="container text-center">
       <h1 class="mb-3">About <span>ZenjiGO</span></h1>
       <p class="lead mx-auto" style="max-width:600px;">Moving Zanzibar smarter — one ride at a time.</p>
@@ -115,7 +113,7 @@
     </div>
   </section>
 
-  <section class="section" style="background:#f4f9f9;">
+  <section class="section section-alt">
     <div class="container">
       <div class="text-center mb-5">
         <h2 class="section-title">Our values</h2>
@@ -145,37 +143,21 @@
       </div>
     </div>
   </section>
-
-  <footer class="footer-zenji">
+  <footer class="pub-foot">
     <div class="container">
       <div class="row g-4">
-        <div class="col-md-4">
-          <h5>Zenji<span class="text-aqua">GO</span></h5>
-          <p class="small">Reliable rides across Zanzibar.</p>
-        </div>
-        <div class="col-md-4">
-          <h5>Links</h5>
-          <ul class="list-unstyled small">
-            <li class="mb-2"><a href="index.html">Home</a></li>
-            <li class="mb-2"><a href="features.html">Features</a></li>
-            <li class="mb-2"><a href="contact.html">Contact</a></li>
-            <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
-            <li class="mb-2"><a href="delete-account.html">Request Account Deletion</a></li>
-          </ul>
-        </div>
-        <div class="col-md-4">
-          <h5>Contact</h5>
-          <p class="small mb-1">+255 676 891 227</p>
-          <p class="small">support@zenjigo.online</p>
-        </div>
+        <div class="col-lg-4"><div class="brand">Zenji<span>GO</span></div><p class="mt-2" style="max-width:340px">Safe, affordable boda, bajaji and taxi rides across Zanzibar. Book in seconds, track live, pay your way.</p>
+          <div class="social mt-3"><a href="https://instagram.com/zenjigo" aria-label="Instagram" rel="noopener"><i class="bi bi-instagram"></i></a><a href="mailto:support@zenjigo.online" aria-label="Email"><i class="bi bi-envelope"></i></a><a href="tel:+255676891227" aria-label="Call"><i class="bi bi-telephone"></i></a></div></div>
+        <div class="col-6 col-lg-2"><h6>Ride</h6><a href="rider/register.html">Create account</a><a href="rider/login.html">Rider sign in</a><a href="features.html">Features</a></div>
+        <div class="col-6 col-lg-2"><h6>Drive</h6><a href="driver/register.html">Become a driver</a><a href="driver/login.html">Driver sign in</a></div>
+        <div class="col-6 col-lg-2"><h6>Company</h6><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="delete-account.html">Delete account</a></div>
+        <div class="col-6 col-lg-2"><h6>Support</h6><a href="tel:+255676891227">+255 676 891 227</a><a href="mailto:support@zenjigo.online">support@zenjigo.online</a><span style="color:rgba(255,255,255,.6);font-size:.9rem">Zanzibar, Tanzania</span></div>
       </div>
-      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-        <span>&copy; 2026 ZenjiGO. All rights reserved.</span>
-        <span><a href="privacy.html">Privacy Policy</a> · <a href="delete-account.html">Request Account Deletion</a></span>
-      </div>
+      <div class="bottom"><span>&copy; <span id="yr">2026</span> ZenjiGO. All rights reserved.</span><span>Made in Zanzibar</span></div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/site-ui.js"></script>
+  <script src="js/pub.js"></script>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
