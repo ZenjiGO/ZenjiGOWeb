@@ -353,6 +353,7 @@
       }
     }
     const markers = [];
+    const zoneCircles = [];
     let info = null;
     let routeLine = null;
     let routeRequestSeq = 0;
@@ -441,6 +442,28 @@
         routeRequestSeq++;
         clearLine();
       },
+      /**
+       * Demand Radar layer: soft glowing discs (three stacked circles per zone) whose colour and size follow demand.
+       * zones: [{lat,lng,intensity 0..1,level}]. Non-interactive so the map stays easy to pan.
+       */
+      setZones(zones) {
+        zoneCircles.forEach((c) => c.setMap(null));
+        zoneCircles.length = 0;
+        (zones || []).forEach((z) => {
+          if (!isFinite(z.lat) || !isFinite(z.lng)) return;
+          const i = Math.max(0, Math.min(1, Number(z.intensity) || 0));
+          const color = i >= 0.75 ? '#FF3D71' : i >= 0.5 ? '#FF7A1A' : i >= 0.3 ? '#FFB020' : '#FFD66B';
+          [[1.0, 0.10], [0.66, 0.16], [0.36, 0.24]].forEach(([scale, alpha], k) => {
+            zoneCircles.push(new google.maps.Circle({
+              map, center: { lat: Number(z.lat), lng: Number(z.lng) },
+              radius: (330 + 470 * i) * scale,
+              strokeWeight: 0, fillColor: color, fillOpacity: alpha * (0.6 + 0.6 * i),
+              clickable: false, zIndex: 1 + k
+            }));
+          });
+        });
+      },
+      clearZones() { zoneCircles.forEach((c) => c.setMap(null)); zoneCircles.length = 0; },
       fitTo(points, padding = 56) {
         const pts = (points || []).filter((p) => p && isFinite(p.lat) && isFinite(p.lng));
         if (!pts.length) return;
@@ -456,6 +479,7 @@
       destroy() {
         routeRequestSeq++;
         clearLine();
+        zoneCircles.forEach((c) => c.setMap(null));
         markers.forEach((m) => m.setMap(null));
         el.innerHTML = '';
       }

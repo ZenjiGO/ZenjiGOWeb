@@ -77,7 +77,8 @@
       const fare = rideField(r, ['fare','totalFare','total_fare','amount','price','estimatedFare','estimated_fare','finalFare','final_fare','pricing.total']);
       const status = rideField(r, ['status','rideStatus','ride_status']) || 'Unknown';
       const id = rideField(r, ['id','_id','rideId','ride_id']);
-      return { pickup: pickup || 'Pickup location unavailable', dropoff: dropoff || 'Drop-off location unavailable', date, type, fare, status: String(status), id };
+      const forName = r && r.passenger && r.passenger.name ? r.passenger.name : '';
+      return { forName, pickup: pickup || 'Pickup location unavailable', dropoff: dropoff || 'Drop-off location unavailable', date, type, fare, status: String(status), id };
     }
     function rideStatusClass(status) {
       const s = String(status || '').toLowerCase();
@@ -98,7 +99,7 @@
         }
         el.innerHTML = list.map(raw => {
           const r = normalizeRide(raw);
-          const meta = [r.date ? formatDate(r.date) : '', r.type ? String(r.type).toUpperCase() : ''].filter(Boolean).join(' · ');
+          const meta = [r.date ? formatDate(r.date) : '', r.type ? String(r.type).toUpperCase() : '', r.forName ? 'For ' + r.forName : ''].filter(Boolean).join(' · ');
           const fare = r.fare == null ? '—' : formatMoney(r.fare);
           const link = r.id != null ? `ride.html?id=${encodeURIComponent(r.id)}` : 'history.html';
           return `<a href="${link}" class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom text-decoration-none text-dark">

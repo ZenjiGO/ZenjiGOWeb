@@ -210,6 +210,9 @@ const Api = (() => {
     deletePaymentMethod: (id) => data('DELETE', `/rider/payment-methods/${id}`),
     quote: (body) => data('POST', '/rider/rides/quote', { body }),
     createRide: (body) => data('POST', '/rider/rides', { body }),
+    /** People this rider has booked rides for before ("Book for a friend"). */
+    passengers: async () => { const d = await data('GET', '/rider/rides/passengers'); return (d && d.passengers) || []; },
+    removePassenger: (id) => data('DELETE', `/rider/rides/passengers/${id}`),
     getRide: (id) => data('GET', `/rider/rides/${id}`),
     /** The rider's unfinished ride ({ride} or {ride:null}); lets the website resume after a refresh / new device. */
     activeRide: () => data('GET', '/rider/rides/active'),
@@ -295,6 +298,8 @@ const Api = (() => {
         body: { lat, lng, ...(heading != null ? { heading } : {}), ...(speed != null ? { speed } : {}), ...(rideId ? { rideId } : {}) }
       }),
     rideRequests: () => data('GET', '/driver/ride-requests'),
+    /** Demand Radar: where riders are most likely to request a trip right now. */
+    demandZones: (lat, lng) => data('GET', `/driver/demand-zones${lat != null && lng != null ? `?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}` : ''}`),
     acceptRide: (id) => data('POST', `/driver/rides/${id}/accept`),
     getRide: (id) => data('GET', `/driver/rides/${id}`),
     activeRide: () => data('GET', '/driver/rides/active'),

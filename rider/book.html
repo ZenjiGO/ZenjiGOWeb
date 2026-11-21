@@ -56,6 +56,39 @@
             <label class="form-label small fw-semibold">Ride type</label>
             <div class="row g-2 mb-3" id="rideTypes"></div>
 
+            <div class="friend-card mb-3" id="friendCard">
+              <div class="d-flex align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="friend-ico"><i class="bi bi-people-fill"></i></span>
+                  <div>
+                    <label class="fw-semibold mb-0" for="forFriend" style="cursor:pointer">Book for a friend</label>
+                    <div class="small text-muted">Someone else rides. You book, pay and can cancel.</div>
+                  </div>
+                </div>
+                <div class="form-check form-switch m-0">
+                  <input class="form-check-input" type="checkbox" role="switch" id="forFriend" style="width:2.6em;height:1.4em;cursor:pointer">
+                </div>
+              </div>
+              <div id="friendFields" class="d-none mt-3">
+                <div id="savedPassengers" class="d-flex flex-wrap gap-2 mb-2"></div>
+                <div class="row g-2">
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold mb-1" for="passengerName">Their name</label>
+                    <input type="text" id="passengerName" class="form-control" maxlength="60" autocomplete="off" placeholder="e.g. Neema">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold mb-1" for="passengerPhone">Their phone</label>
+                    <input type="tel" id="passengerPhone" class="form-control" inputmode="tel" maxlength="20" autocomplete="off" placeholder="0712 345 678">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold mb-1" for="passengerNote">Note for the driver <span class="text-muted fw-normal">(optional)</span></label>
+                    <input type="text" id="passengerNote" class="form-control" maxlength="160" autocomplete="off" placeholder="e.g. Blue gate, wearing a red shirt">
+                  </div>
+                </div>
+                <div class="form-text small mt-2"><i class="bi bi-chat-dots me-1"></i>We text them the driver details and trip PIN. The driver will call them, not you. Set the pickup to where <strong>they</strong> are.</div>
+              </div>
+            </div>
+
             <div class="mb-3">
               <label class="form-label small fw-semibold">Payment method</label>
               <select id="paymentMethod" class="form-select">
@@ -127,6 +160,37 @@
       document.getElementById('btnBook').disabled = true;
     }
 
+    // ---- Book for a friend --------------------------------------------------------------------
+    const friendOn = () => document.getElementById('forFriend').checked;
+    async function loadSavedPassengers() {
+      const box = document.getElementById('savedPassengers');
+      try {
+        const list = await Api.rider.passengers();
+        if (!list.length) { box.innerHTML = ''; return; }
+        box.innerHTML = list.slice(0, 6).map((p, i) =>
+          '<button type="button" class="friend-chip" data-i="' + i + '"><i class="bi bi-person-circle"></i> ' + esc(p.name) + '</button>').join('');
+        box.querySelectorAll('.friend-chip').forEach((b) => b.addEventListener('click', () => {
+          const p = list[Number(b.dataset.i)];
+          document.getElementById('passengerName').value = p.name;
+          document.getElementById('passengerPhone').value = p.phone;
+        }));
+      } catch (_) { box.innerHTML = ''; }
+    }
+    document.getElementById('forFriend').addEventListener('change', () => {
+      const on = friendOn();
+      document.getElementById('friendFields').classList.toggle('d-none', !on);
+      document.getElementById('btnBook').textContent = on ? 'Confirm booking for friend' : 'Confirm Booking';
+      if (on) { loadSavedPassengers(); showToast('Set the pickup to where your friend is.', 'warning'); }
+    });
+    function friendBody() {
+      if (!friendOn()) return {};
+      const name = document.getElementById('passengerName').value.trim();
+      const phone = document.getElementById('passengerPhone').value.trim();
+      if (name.length < 2) throw new Error('Enter your friend\'s name.');
+      if (phone.replace(/\D/g, '').length < 9) throw new Error('Enter your friend\'s phone number so the driver can reach them.');
+      return { bookedForOther: true, passengerName: name, passengerPhone: phone, passengerNote: document.getElementById('passengerNote').value.trim() };
+    }
+
     function readCoords() {
       const g = (id) => {
         const v = document.getElementById(id).value;
@@ -180,6 +244,7 @@
         destinationAddress: document.getElementById('destAddress').value.trim(),
         paymentMethod: document.getElementById('paymentMethod').value
       };
+      try { Object.assign(body, friendBody()); } catch (err) { showToast(err.message, 'error'); return; }
       // Promo validated on the Offers page is applied to this booking, like the app.
       let promo = null;
       try { promo = JSON.parse(sessionStorage.getItem('zenjigo_pending_promo') || 'null'); } catch (_) {}

@@ -84,7 +84,8 @@
         '<div class="mb-1"><i class="bi bi-circle-fill text-success me-2" style="font-size:.5rem"></i>' + esc(r.pickup_address || 'Pickup') + '</div>' +
         '<div class="mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i>' + esc(r.destination_address || 'Destination') + '</div>' +
         '<div class="small text-muted">' + esc(String(r.ride_type || '').toUpperCase()) + ' · ' + esc(r.ride_code || ('Ride #' + id)) + '</div>' +
-        (r.rider_name ? '<div class="mt-2 small"><i class="bi bi-person me-1"></i>' + esc(r.rider_name) + (r.rider_phone ? ' · <a href="tel:' + esc(r.rider_phone) + '">Call</a>' : '') + '</div>' : '');
+        (r.rider_name ? '<div class="mt-2 small"><i class="bi bi-person me-1"></i>' + (r.passenger ? 'Passenger: ' : '') + esc(r.rider_name) + (r.rider_phone ? ' · <a href="tel:' + esc(r.rider_phone) + '">Call</a>' : '') + '</div>' : '') +
+        (r.passenger ? '<div class="friend-banner mt-2"><i class="bi bi-people-fill"></i><div><div class="fw-semibold small">Booked by someone else</div><div class="small text-muted">Call the passenger to find them' + (r.passenger.note ? ' · ' + esc(r.passenger.note) : '') + '</div></div></div>' : '');
 
       if (st === 'cancelled') { stopAll(); showToast(r.cancel_reason || 'This ride was cancelled.', 'warning'); setTimeout(() => location.href = 'requests.html', 1800); return; }
       if (st === 'completed') {
