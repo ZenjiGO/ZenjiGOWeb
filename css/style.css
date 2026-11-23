@@ -1085,3 +1085,112 @@ body[data-theme="dark"].pub .founder-card{background:var(--zj-card)}
 .radar-legend{position:absolute;left:10px;bottom:10px;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-radius:12px;padding:8px 10px;min-width:150px;box-shadow:0 4px 16px rgba(16,43,59,.18)}
 .radar-scale{display:flex;height:8px;border-radius:6px;overflow:hidden;margin:5px 0 3px}
 .radar-scale span{flex:1}
+
+
+/* ==========================================================================
+   THEME CONTRAST FIXES  (readable text in BOTH light and dark themes)
+   Rule of thumb used below: every surface sets its own text colour, and the
+   brand teal gets a lighter "on-dark" variant (#45d4cb) and a darker
+   "on-light" variant (#00797b) so it always reaches WCAG AA (4.5:1).
+   ========================================================================== */
+:root{--teal-on-light:#00797b;--teal-on-dark:#45d4cb}
+.text-teal,.founder-eyebrow{color:var(--teal-on-light)!important}
+.btn-pub.light{color:#06283A}
+.founder-fact small,.founder-fact span:not(.fact-icon){color:#586b72}
+
+/* --- Book for a friend (was hard-coded white) --- */
+.friend-card{color:var(--ui-text,#10242D)}
+.friend-card .text-muted,.friend-card .form-text{color:var(--ui-muted,#5b7480)!important}
+.friend-ico{color:#0b6b64}
+body[data-theme="dark"] .friend-card{background:linear-gradient(180deg,#1c2f3b,#182631);border-color:var(--ui-border);color:var(--ui-text)}
+body[data-theme="dark"] .friend-card label,
+body[data-theme="dark"] .friend-card strong{color:var(--ui-text)}
+body[data-theme="dark"] .friend-ico{background:rgba(49,208,198,.16);color:var(--teal-on-dark)}
+body[data-theme="dark"] .friend-chip{background:#183b46;border-color:#2c5560;color:#bff3ee}
+body[data-theme="dark"] .friend-chip:hover{background:#1f4a56}
+body[data-theme="dark"] .friend-banner{background:rgba(49,208,198,.12);border-color:rgba(49,208,198,.35);color:#bff3ee}
+
+/* --- Brand teal on dark surfaces --- */
+body[data-theme="dark"] .text-teal,
+body[data-theme="dark"] .founder-eyebrow,
+body[data-theme="dark"] .app-content a:not(.btn):not(.nav-link){color:var(--teal-on-dark)!important}
+body[data-theme="dark"] .pub-nav .brand,
+body[data-theme="dark"] .auth-aside .brand{color:#fff!important}
+body[data-theme="dark"] .founder-fact small,
+body[data-theme="dark"] .founder-fact span:not(.fact-icon){color:var(--ui-muted)}
+body[data-theme="dark"] .founder-fact strong{color:var(--ui-text)}
+body[data-theme="dark"] .founder-section{background:linear-gradient(180deg,var(--ui-bg),#142330)}
+body[data-theme="dark"] .founder-card{background:var(--ui-surface);border-color:var(--ui-border)}
+
+/* --- Notice boxes on privacy / delete-account (sea-foam bg is light) --- */
+body[data-theme="dark"] .notice,
+body[data-theme="dark"] .policy-summary,
+body[data-theme="dark"] [style*="--sea-foam"]{background:rgba(49,208,198,.10)!important;color:var(--ui-text)!important}
+body[data-theme="dark"] .notice *,
+body[data-theme="dark"] .policy-summary *{color:var(--ui-text)}
+body[data-theme="dark"] .notice a,
+body[data-theme="dark"] .policy-summary a{color:var(--teal-on-dark)!important}
+
+/* --- Driver portal: radar toggle, stepper, status, outlined buttons --- */
+body[data-theme="dark"] .radar-seg{background:var(--ui-surface-muted);border-color:var(--ui-border)}
+body[data-theme="dark"] .radar-seg button{color:var(--ui-muted)}
+body[data-theme="dark"] .radar-seg button.active{background:#243b4a;color:#fff;box-shadow:none}
+body[data-theme="dark"] .radar-seg button#modeRadar.active{color:#ff9a78}
+body[data-theme="dark"] .status-pill{background:rgba(49,208,198,.14)!important;color:#7ff0e6!important}
+body[data-theme="dark"] .step-chip{color:var(--ui-muted)}
+body[data-theme="dark"] .step-chip.active{background:rgba(49,208,198,.18)!important;color:#fff!important;border-color:rgba(49,208,198,.5)!important}
+body[data-theme="dark"] .btn-outline-danger{color:#ff8a94;border-color:#ff8a94}
+body[data-theme="dark"] .btn-outline-danger:hover{background:#ff8a94;color:#10202b}
+body[data-theme="dark"] .btn-outline-success{color:#6ce9a6;border-color:#6ce9a6}
+body[data-theme="dark"] .btn-outline-success:hover{background:#6ce9a6;color:#10202b}
+body[data-theme="dark"] .btn-outline-secondary.active,
+body[data-theme="dark"] .btn-check:checked+.btn-outline-secondary{background:#2f6f6b;border-color:#45d4cb;color:#fff}
+body[data-theme="dark"] .auth-panel .brand span,
+body[data-theme="dark"] .logo span{color:var(--teal-on-dark)}
+
+/* --- Vehicle photos (replace the old SVG artwork) --- */
+.ride-type-card .rt-img{display:block;width:100%;max-width:86px;height:52px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 4px 6px rgba(6,40,58,.25))}
+.phone .opt img{width:58px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(6,40,58,.25))}
+.veh-card{padding:0 0 24px;overflow:hidden}
+.veh-card img{max-width:none;width:100%;height:auto;aspect-ratio:1920/1047;object-fit:cover;margin:0 0 4px;border-radius:0}
+.veh-card h4,.veh-card p,.veh-card .from{margin-left:22px;margin-right:22px}
+.veh-card h4{margin-top:18px}
+.promo-photo{border-radius:22px;box-shadow:0 24px 60px rgba(6,40,58,.28);aspect-ratio:1920/1047;object-fit:cover}
+.auth-aside img.art{border-radius:20px;filter:none;box-shadow:0 22px 50px rgba(0,0,0,.35);aspect-ratio:1920/1047;object-fit:cover}
+
+/* --- footer / nav / meta boxes keep their own (dark-surface) colours in every theme --- */
+body.pub .pub-foot h6{color:#fff}
+body.pub .pub-foot p,body.pub .pub-foot .bottom{color:rgba(255,255,255,.72)}
+body.pub .pub-foot a:not(.btn){color:rgba(255,255,255,.78)}
+body.pub .pub-foot a:not(.btn):hover{color:var(--aqua)}
+body.pub .pub-foot .brand,body.pub .pub-nav .brand,body.pub .pub-nav a.brand{color:#fff!important}
+body.pub .pub-foot .brand span,body.pub .pub-nav .brand span{color:var(--aqua)}
+body.pub a.btn-pub.primary,body.pub a.btn-pub.outline{color:#fff!important}
+body.pub a.btn-pub.light{color:#06283A!important}
+/* plain .btn-pub sits on the dark nav/hero: use the light-on-dark teal */
+body.pub a.btn-pub:not(.primary):not(.light):not(.outline){color:var(--teal-on-light)!important}
+body[data-theme="dark"].pub a.btn-pub:not(.primary):not(.light):not(.outline){color:var(--teal-on-dark)!important}
+/* float cards are white-on-hero: force dark text (they inherited white from the hero) */
+body.pub .float-card,body.pub .float-card b{color:#10242D!important}
+body.pub .float-card small{color:#4f6475!important}
+body[data-theme="dark"].pub .float-card,body[data-theme="dark"].pub .float-card b{color:var(--ui-text)!important}
+body[data-theme="dark"].pub .float-card small{color:var(--ui-muted)!important}
+/* bootstrap yellow text is unreadable on white */
+.form-text.text-warning,.text-warning{color:#8a5a00!important}
+body[data-theme="dark"] .form-text.text-warning,body[data-theme="dark"] .text-warning{color:#ffd166!important}
+.step-chip.active{color:#0b6b5e}
+body[data-theme="dark"] .policy-meta{background:rgba(49,208,198,.10)!important}
+body[data-theme="dark"] .policy-meta p,body[data-theme="dark"] .policy-meta strong{color:var(--ui-text)!important}
+body[data-theme="dark"] .policy-meta a{color:var(--teal-on-dark)!important}
+
+/* --- light-theme AA tweaks: slightly deeper muted grey and brand teal --- */
+:root{--ui-muted:#566b7d;--ocean-teal:#00797b}
+.radar-seg button{color:#4f6475}
+body.pub .pub-foot a:not(.btn){color:rgba(255,255,255,.78)!important}
+body.pub .pub-foot a:not(.btn):hover{color:var(--aqua)!important}
+body.pub .pub-foot .brand span{color:var(--aqua)!important}
+
+/* dark theme: plain in-content links use the light teal (excludes nav, footer, hero and buttons) */
+body[data-theme="dark"] a:not([class*="btn"]):not(.nav-link):not(.brand):not(.navbar-brand):not(.dropdown-item):not(.list-group-item):not(.pub-foot a):not(.pub-nav a):not(.pub-hero a):not(.page-hero a):not(.pub-dark a):not(.app-sidebar a):not(.auth-aside a){color:var(--teal-on-dark)!important}
+body[data-theme="dark"] #bookingMap{background:#132430!important}
+.ride-type-card .rt-img{max-width:104px;height:62px}

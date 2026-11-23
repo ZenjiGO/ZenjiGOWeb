@@ -145,7 +145,7 @@
     document.getElementById('rideTypes').innerHTML = ZENJIGO_CONFIG.RIDE_TYPES.map(t => `
       <div class="col-4">
         <div class="ride-type-card py-2 ${t.id === selectedType ? 'active' : ''}" data-type="${t.id}" onclick="selectType('${t.id}')">
-          <i class="bi ${t.icon}"></i>
+          <img class="rt-img" src="../${t.img}" alt="${t.name}" loading="lazy">
           <div class="small fw-semibold mt-1">${t.name}</div>
         </div>
       </div>`).join('');

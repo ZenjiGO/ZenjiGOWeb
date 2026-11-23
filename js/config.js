@@ -9,9 +9,9 @@ var ZENJIGO_CONFIG = window.ZENJIGO_CONFIG = {
   CURRENCY: 'TZS',
   
   RIDE_TYPES: [
-    { id: 'boda', name: 'Boda', nameSw: 'Boda', icon: 'bi-bicycle', baseFare: 1500, perKm: 400 },
-    { id: 'bajaji', name: 'Bajaji', nameSw: 'Bajaji', icon: 'bi-scooter', baseFare: 2500, perKm: 600 },
-    { id: 'taxi', name: 'Taxi', nameSw: 'Teksi', icon: 'bi-taxi-front', baseFare: 5000, perKm: 1200 }
+    { id: 'boda', name: 'Boda', nameSw: 'Boda', icon: 'bi-bicycle', img: 'images/boda-cutout.webp', baseFare: 1500, perKm: 400 },
+    { id: 'bajaji', name: 'Bajaji', nameSw: 'Bajaji', icon: 'bi-scooter', img: 'images/bajaji-cutout.webp', baseFare: 2500, perKm: 600 },
+    { id: 'taxi', name: 'Taxi', nameSw: 'Teksi', icon: 'bi-taxi-front', img: 'images/taxi-cutout.webp', baseFare: 5000, perKm: 1200 }
   ],
   PAYMENT_METHODS: [
     { id: 'cash', name: 'Cash', icon: 'bi-cash-coin' },
