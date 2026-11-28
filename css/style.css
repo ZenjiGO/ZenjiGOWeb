@@ -1317,3 +1317,34 @@ body[data-theme="dark"] .btn-close{filter:invert(1)}
 .dz-toggle input:focus-visible+span{outline:2px solid var(--ui-primary);outline-offset:2px}
 .dz-toggle input:disabled+span{opacity:.5}
 .dz-head h6,.dz-section h6{color:var(--ui-text)}
+
+/* ===== Products / services, media frames, driver perks, FAQ tabs (added) ===== */
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+@media(min-width:992px){.pub-foot .row>.col-lg-2{flex:1 1 0;width:auto;max-width:100%}.pub-foot .row>.col-lg-3{flex:0 0 auto;width:24%}}
+.svc-card{display:flex;flex-direction:column;height:100%;background:var(--zj-card);border:1px solid var(--zj-line);border-radius:24px;overflow:hidden;text-decoration:none;box-shadow:0 8px 28px rgba(6,40,58,.07);transition:transform .25s,box-shadow .25s}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(6,40,58,.18)}
+.svc-img{height:190px;background-size:cover;background-position:center;position:relative}
+.svc-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,40,58,0) 45%,rgba(6,40,58,.45))}
+.svc-body{padding:0 22px 24px;position:relative;display:flex;flex-direction:column;flex:1}
+.svc-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--aqua),var(--ocean-teal));margin-top:-26px;margin-bottom:12px;box-shadow:0 10px 22px rgba(6,40,58,.25);border:3px solid var(--zj-card)}
+.svc-ico.sun{background:linear-gradient(135deg,#FFD36E,#F39A5A)}.svc-ico.sky{background:linear-gradient(135deg,#45B9E8,#0A6FA0)}.svc-ico.coral{background:linear-gradient(135deg,#F39A5A,#E94F4F)}
+.svc-body h5{font-weight:800;color:var(--zj-text);margin:0 0 6px}.svc-body p{color:var(--zj-muted);margin:0 0 14px;flex:1}
+.svc-link{font-weight:750;font-size:.92rem;color:var(--ocean-teal)}.svc-card:hover .svc-link i{margin-left:4px}
+.media-frame{border-radius:28px;overflow:hidden;box-shadow:0 28px 60px rgba(6,40,58,.22);border:1px solid var(--zj-line);background:#EAF6F7;aspect-ratio:3/2}
+.media-frame.dark{border-color:rgba(255,255,255,.14);background:#06283A}
+.media-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.media-frame:hover img{transform:scale(1.04)}
+.feat-list{display:grid;gap:18px;margin-top:22px}
+.feat{display:flex;gap:16px;align-items:flex-start}
+.feat .pub-ico{flex:0 0 52px}
+.feat h5{margin:2px 0 4px;font-weight:750;color:var(--zj-text)}.feat p{margin:0;color:var(--zj-muted)}
+.perk{position:relative;padding-top:24px}
+.perk .num{font-size:2.4rem;font-weight:850;letter-spacing:-1px;line-height:1;background:linear-gradient(135deg,#FFD36E,#F39A5A);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
+.faq-tabs{gap:8px;flex-wrap:wrap}
+.faq-tabs .nav-link{border-radius:99px;font-weight:700;color:var(--zj-text);background:var(--zj-card);border:1px solid var(--zj-line);padding:.5rem 1.15rem}
+.faq-tabs .nav-link.active{background:linear-gradient(135deg,var(--aqua),var(--ocean-teal));color:#fff;border-color:transparent}
+#faq-sec .accordion-item{border-radius:16px!important;overflow:hidden;margin-bottom:10px;border:1px solid var(--zj-line);background:var(--zj-card)}
+#faq-sec .accordion-button{font-weight:700;background:var(--zj-card);color:var(--zj-text)}
+#faq-sec .accordion-button:not(.collapsed){color:var(--ocean-teal);box-shadow:none}
+@media(max-width:575px){.svc-img{height:160px}.pub-section{padding:56px 0}}
