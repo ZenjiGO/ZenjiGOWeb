@@ -216,3 +216,107 @@ async function showResumeBanner(role) {
     return ride;
   } catch (_) { return null; }
 }
+
+
+/* ------------------------------------------------------------------
+ * Driver portal helpers — same formatting rules as the ZenjiGO driver app
+ * (thousands separators, decimals only when the amount has cents, friendly dates).
+ * ------------------------------------------------------------------ */
+
+/** "TZS 40,030.40", "TZS 24,423". Whole amounts drop the decimals, exactly like the app. */
+function formatMoneyExact(amount) {
+  const n = Number(amount);
+  if (amount == null || amount === '' || isNaN(n)) return 'TZS 0';
+  const whole = Math.abs(n - Math.round(n)) < 0.005;
+  return 'TZS ' + n.toLocaleString('en-US', {
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2
+  });
+}
+
+/** Just the number part ("40,030.40") for places where "TZS" is styled separately. */
+function formatNumberExact(amount) {
+  return formatMoneyExact(amount).replace(/^TZS\s*/, '');
+}
+
+/** Parse "1,200.50" / 1200.5 / null safely. */
+function moneyNum(v) {
+  if (v == null) return 0;
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  const n = Number(String(v).replace(/,/g, '').trim());
+  return isFinite(n) ? n : 0;
+}
+
+const _MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function _parseApiDate(raw) {
+  if (!raw) return null;
+  const s = String(raw);
+  const d = /[zZ]|[+-]\d\d:?\d\d$/.test(s) ? new Date(s) : new Date(s.replace(' ', 'T') + 'Z');
+  return isNaN(d.getTime()) ? null : d;
+}
+
+/** "27 Oct 2026" (East Africa Time). */
+function formatDateShort(raw) {
+  const d = _parseApiDate(raw);
+  if (!d) return raw ? String(raw) : '—';
+  const e = new Date(d.getTime() + EAT_OFFSET_HOURS * 3600000);
+  return e.getUTCDate() + ' ' + _MONTHS[e.getUTCMonth()] + ' ' + e.getUTCFullYear();
+}
+
+/** "27 Oct 2026 · 14:05" (East Africa Time). */
+function formatDateTimeShort(raw) {
+  const d = _parseApiDate(raw);
+  if (!d) return raw ? String(raw) : '—';
+  const e = new Date(d.getTime() + EAT_OFFSET_HOURS * 3600000);
+  return e.getUTCDate() + ' ' + _MONTHS[e.getUTCMonth()] + ' ' + e.getUTCFullYear() + ' · ' +
+    _pad2(e.getUTCHours()) + ':' + _pad2(e.getUTCMinutes());
+}
+
+/** A calendar DAY from the earnings endpoint ("2026-10-27T00:00:00.000Z") -> Today / Yesterday / "27 Oct 2026". */
+function formatDayLabel(raw) {
+  const m = String(raw || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return raw ? String(raw) : '—';
+  const key = m[1] + '-' + m[2] + '-' + m[3];
+  if (key === eatDateString(0)) return 'Today';
+  if (key === eatDateString(-1)) return 'Yesterday';
+  return Number(m[3]) + ' ' + _MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+}
+
+/** Coloured status pill used on the driver pages. tone: success | warning | danger | info | muted */
+function dzPill(text, tone) {
+  return '<span class="dz-pill dz-pill-' + (tone || 'muted') + '">' + esc(text) + '</span>';
+}
+
+/** Round icon "bubble" used at the start of driver list cards. */
+function dzBubble(icon, tone) {
+  return '<span class="dz-bubble dz-bubble-' + (tone || 'teal') + '"><i class="bi ' + icon + '"></i></span>';
+}
+
+/**
+ * One ride card, identical in layout to the driver app's "Recent rides" cards:
+ * code + date, fare (completed only) + status pill, then pickup -> drop-off.
+ */
+function driverRideCard(r) {
+  const val = (...keys) => { for (const k of keys) if (r && r[k] != null && r[k] !== '') return r[k]; return ''; };
+  const status = String(val('status') || '').toLowerCase();
+  const completed = status === 'completed';
+  const cancelled = status === 'cancelled' || status === 'canceled';
+  const tone = completed ? 'success' : (cancelled ? 'danger' : 'warning');
+  const icon = completed ? 'bi-check-lg' : (cancelled ? 'bi-x-lg' : 'bi-hourglass-split');
+  const label = completed ? 'Completed' : (cancelled ? 'Cancelled' : (status ? status.charAt(0).toUpperCase() + status.slice(1).replace(/_/g, ' ') : '—'));
+  const code = val('ride_code', 'rideCode') || ('Ride ' + (val('id') || ''));
+  const pickup = val('pickup_address', 'pickupAddress') || '—';
+  const drop = val('destination_address', 'destinationAddress', 'dropoff_address', 'dropoffAddress') || '—';
+  const when = formatDateTimeShort(val('completed_at', 'completedAt', 'created_at', 'createdAt'));
+  const fare = moneyNum(val('final_fare', 'finalFare', 'estimated_fare', 'estimatedFare', 'fare'));
+  return '<div class="dz-card dz-ride">' +
+    '<div class="d-flex align-items-center gap-3">' + dzBubble(icon, tone) +
+      '<div class="flex-grow-1 min-w-0"><div class="dz-title text-truncate">' + esc(code) + '</div><div class="dz-sub">' + esc(when) + '</div></div>' +
+      '<div class="text-end flex-shrink-0">' + (completed ? '<div class="dz-amount">' + formatMoneyExact(fare) + '</div>' : '') + dzPill(label, tone) + '</div>' +
+    '</div>' +
+    '<div class="dz-route"><div><i class="bi bi-record-circle dz-route-from"></i><span>' + esc(pickup) + '</span></div>' +
+    '<div class="dz-route-line"></div>' +
+    '<div><i class="bi bi-geo-alt-fill dz-route-to"></i><span>' + esc(drop) + '</span></div></div>' +
+  '</div>';
+}

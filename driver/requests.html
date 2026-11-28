@@ -12,14 +12,7 @@
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
   <aside class="app-sidebar" id="appSidebar">
     <div class="brand">Zenji<span>GO</span> Driver</div>
-    <nav class="mt-2">
-      <a href="dashboard.html" class="nav-link"><i class="bi bi-house"></i> Home</a>
-      <a href="requests.html" class="nav-link active"><i class="bi bi-bell"></i> Requests</a>
-      <a href="earnings.html" class="nav-link"><i class="bi bi-cash-stack"></i> Earnings</a>
-      <a href="history.html" class="nav-link"><i class="bi bi-clock-history"></i> History</a>
-      <a href="profile.html" class="nav-link"><i class="bi bi-person"></i> Profile</a>
-      <a href="#" class="nav-link" onclick="logout()"><i class="bi bi-box-arrow-left"></i> Logout</a>
-    </nav>
+    <nav class="mt-2"></nav>
   </aside>
   <div class="app-main">
     <div class="app-topbar">
@@ -29,6 +22,7 @@
       </div>
     </div>
     <div class="app-content">
+      <div id="settleAlert"></div>
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
         <div class="radar-seg" role="tablist" aria-label="Map mode">
           <button type="button" id="modeClear" class="active" role="tab" aria-selected="true"><i class="bi bi-map"></i> Clear map</button>
@@ -123,10 +117,10 @@
           lat: Number(lat),
           lng: Number(lng),
           label: 'R',
-          title: (r.pickupAddress || r.pickup_address || 'Rider request') + ' · ' + String(r.rideType || r.ride_type || '').toUpperCase(),
-          info: '<div class="small"><strong>' + (r.pickupAddress || r.pickup_address || 'Pickup') + '</strong><br>' +
-            String(r.rideType || r.ride_type || '').toUpperCase() + ' · ' + formatMoney(r.fare || r.estimatedFare || r.estimated_fare) +
-            '<br><button class="btn btn-sm btn-aqua mt-1" onclick="accept(\'' + r.id + '\')">Accept</button></div>'
+          title: String(r.pickupAddress || r.pickup_address || 'Rider request') + ' · ' + String(r.rideType || r.ride_type || '').toUpperCase(),
+          info: '<div class="small"><strong>' + esc(r.pickupAddress || r.pickup_address || 'Pickup') + '</strong><br>' +
+            String(r.rideType || r.ride_type || '').toUpperCase() + ' · ' + formatMoneyExact(r.fare || r.estimatedFare || r.estimated_fare) +
+            '<br><button class="btn btn-sm btn-aqua mt-1" onclick="accept(\'' + esc(r.id) + '\')">Accept</button></div>'
         });
       });
       return markers;
@@ -145,14 +139,18 @@
             const pickup = r.pickupAddress || r.pickup_address || 'Pickup';
             const dest = r.destinationAddress || r.destination_address || 'Drop-off';
             const fare = r.fare || r.estimatedFare || r.estimated_fare;
-            const masked = r.masked ? ' <span class="badge bg-warning text-dark">Settlement required</span>' : '';
-            return '<div class="px-3 py-3 border-bottom d-flex justify-content-between align-items-center"><div><div class="fw-semibold">' +
-              pickup + ' → ' + dest + masked + '</div><div class="small text-muted">' +
-              String(r.rideType || r.ride_type || '').toUpperCase() + ' · ' + formatMoney(fare) +
-              '</div></div><button class="btn btn-aqua btn-sm" onclick="accept(\'' + r.id + '\')" ' +
+            const masked = r.masked ? ' ' + dzPill('Settlement required', 'warning') : '';
+            return '<div class="px-3 py-3 border-bottom d-flex justify-content-between align-items-center gap-3"><div class="min-w-0"><div class="fw-semibold">' +
+              esc(pickup) + ' → ' + esc(dest) + masked + '</div><div class="small text-muted">' +
+              esc(String(r.rideType || r.ride_type || '').toUpperCase()) + ' · ' + formatMoneyExact(fare) +
+              '</div></div><button class="btn btn-aqua btn-sm" onclick="accept(\'' + esc(r.id) + '\')" ' +
               (r.masked ? 'disabled' : '') + '>Accept</button></div>';
           }).join('');
         }
+        const anyMasked = list.some(r => r.masked);
+        document.getElementById('settleAlert').innerHTML = anyMasked
+          ? '<div class="dz-alert"><i class="bi bi-exclamation-triangle-fill"></i><div><b>Settlement required</b><div class="dz-sub">Pay your outstanding ZenjiGO commission to accept new rides.</div></div><a class="btn btn-aqua btn-sm" href="earnings.html">Go to payment</a></div>'
+          : '';
         if (mapApi) mapApi.setMarkers(requestMarkers(list), { fitBounds: true });
       } catch (e) {
         document.getElementById('list').innerHTML = '<div class="text-center py-4 text-danger">' + esc(e.message) + '</div>';
@@ -169,6 +167,8 @@
     window.accept = accept;
 
     (async function init() {
+      // Show the list straight away; don't make drivers wait for the location prompt / map to load.
+      load();
       try {
         const center = (ZENJIGO_CONFIG.MAP && ZENJIGO_CONFIG.MAP.DEFAULT_CENTER) || { lat: -6.1659, lng: 39.2026 };
         myPos = await ZenjiMap.getCurrentPosition(6000);

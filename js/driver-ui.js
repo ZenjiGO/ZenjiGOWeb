@@ -6,10 +6,10 @@
     ['dashboard.html', 'bi-grid-1x2', 'Overview'],
     ['requests.html', 'bi-bell', 'Ride requests'],
     ['active.html', 'bi-sign-turn-right', 'Active ride'],
-    ['earnings.html', 'bi-wallet2', 'Earnings & payouts'],
+    ['earnings.html', 'bi-wallet2', 'Earnings & wallet'],
     ['history.html', 'bi-clock-history', 'Ride history'],
     ['chat.html', 'bi-chat-dots', 'Messages'],
-    ['profile.html', 'bi-person-vcard', 'Profile & documents']
+    ['profile.html', 'bi-person-vcard', 'Profile']
   ];
 
   function nav() {
@@ -144,12 +144,40 @@
       } catch (_) {}
       return;
     }
-    if (!window.Api || !Api.driver || typeof Api.driver.conversations !== 'function') return;
+    if (typeof Api === 'undefined' || !Api.driver || typeof Api.driver.conversations !== 'function') return;
     try {
       const list = await Api.driver.conversations();
       const arr = Array.isArray(list) ? list : [];
       const unread = arr.reduce((s, c) => s + (Number(c.unreadCount || c.unread_count || 0) || 0), 0);
       setMsgBadge(unread);
+    } catch (_) {}
+  }
+
+
+  /* "Due" badge on the Earnings link when commission settlement is required (same rule as the app). */
+  function setDueBadge(show) {
+    const link = document.querySelector('.driver-nav a[data-nav="earnings.html"]');
+    if (!link) return;
+    let badge = link.querySelector('.nav-due-badge');
+    if (show && file !== 'earnings.html') {
+      if (!badge) {
+        badge = document.createElement('em');
+        badge.className = 'nav-due-badge';
+        badge.style.cssText =
+          'display:inline-grid;place-items:center;height:18px;padding:0 7px;margin-left:auto;border-radius:999px;background:#e69a2d;color:#fff;font-size:.66rem;font-weight:800;font-style:normal;letter-spacing:.3px';
+        badge.textContent = 'DUE';
+        link.appendChild(badge);
+      }
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
+  async function refreshDueBadge() {
+    if (typeof Api === 'undefined' || !Api.driver || typeof Api.driver.finance !== 'function' || !Api.isLoggedIn()) return;
+    try {
+      const f = await Api.driver.finance();
+      setDueBadge(Number(f.commissionOwed || 0) > 0 || f.blocked === true);
     } catch (_) {}
   }
 
@@ -174,6 +202,8 @@
     // Delay so Api is ready
     setTimeout(refreshMsgBadge, 400);
     setInterval(refreshMsgBadge, 45000);
+    setTimeout(refreshDueBadge, 700);
+    setInterval(refreshDueBadge, 60000);
   });
 
   window.toggleSidebar = function () {

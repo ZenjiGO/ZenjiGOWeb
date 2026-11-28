@@ -13,15 +13,7 @@
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
   <aside class="app-sidebar" id="appSidebar">
     <div class="brand">Zenji<span>GO</span> <small class="d-block text-white-50 fs-6 fw-normal">Driver</small></div>
-    <nav class="mt-2">
-      <a href="dashboard.html" class="nav-link active"><i class="bi bi-house"></i> Home</a>
-      <a href="requests.html" class="nav-link"><i class="bi bi-bell"></i> Requests</a>
-      <a href="earnings.html" class="nav-link"><i class="bi bi-cash-stack"></i> Earnings</a>
-      <a href="history.html" class="nav-link"><i class="bi bi-clock-history"></i> History</a>
-      <a href="chat.html" class="nav-link"><i class="bi bi-chat"></i> Chat</a>
-      <a href="profile.html" class="nav-link"><i class="bi bi-person"></i> Profile</a>
-      <a href="#" class="nav-link" onclick="logout()"><i class="bi bi-box-arrow-left"></i> Logout</a>
-    </nav>
+    <nav class="mt-2"></nav>
   </aside>
   <div class="app-main">
     <div class="app-topbar">
@@ -38,25 +30,12 @@
       </div>
     </div>
     <div class="app-content">
+      <div id="settleAlert"></div>
       <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card-zenji p-4">
-            <div class="small text-muted">Today's earnings</div>
-            <h3 class="fw-bold mb-0" id="todayEarn">—</h3>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card-zenji p-4">
-            <div class="small text-muted">Completed rides</div>
-            <h3 class="fw-bold mb-0" id="rideCount">—</h3>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card-zenji p-4">
-            <div class="small text-muted">Status</div>
-            <h5 class="fw-bold mb-0" id="statusText">Loading...</h5>
-          </div>
-        </div>
+        <div class="col-6 col-lg-3"><div class="card-zenji p-4 h-100"><div class="small text-muted">Today</div><h4 class="fw-bold mb-0 mt-1" id="todayEarn">—</h4></div></div>
+        <div class="col-6 col-lg-3"><div class="card-zenji p-4 h-100"><div class="small text-muted">Trips today</div><h4 class="fw-bold mb-0 mt-1" id="rideCount">—</h4></div></div>
+        <div class="col-6 col-lg-3"><div class="card-zenji p-4 h-100"><div class="small text-muted">Rating</div><h4 class="fw-bold mb-0 mt-1" id="ratingVal">—</h4></div></div>
+        <div class="col-6 col-lg-3"><div class="card-zenji p-4 h-100"><div class="small text-muted">Status</div><h4 class="fw-bold mb-0 mt-1" id="statusText">Loading...</h4></div></div>
         <div class="col-lg-7">
           <div class="card-zenji">
             <div class="card-header d-flex justify-content-between">
@@ -73,7 +52,7 @@
             <h6 class="fw-bold mb-3">Quick actions</h6>
             <div class="d-grid gap-2">
               <a href="requests.html" class="btn btn-outline-secondary btn-sm text-start"><i class="bi bi-bell me-2"></i>Ride requests</a>
-              <a href="earnings.html" class="btn btn-outline-secondary btn-sm text-start"><i class="bi bi-cash me-2"></i>Earnings & finance</a>
+              <a href="earnings.html" class="btn btn-outline-secondary btn-sm text-start"><i class="bi bi-cash me-2"></i>Earnings &amp; wallet</a>
               <a href="history.html" class="btn btn-outline-secondary btn-sm text-start"><i class="bi bi-clock me-2"></i>Ride history</a>
               <a href="profile.html" class="btn btn-outline-secondary btn-sm text-start"><i class="bi bi-person me-2"></i>Profile & documents</a>
             </div>
@@ -97,7 +76,9 @@
         isOnline = !!(me.online || me.isOnline);
         document.getElementById('onlineToggle').checked = isOnline;
         updateBadge();
-        document.getElementById('statusText').textContent = isOnline ? 'Available for rides' : 'Offline';
+        document.getElementById('statusText').textContent = isOnline ? 'Online' : 'Offline';
+        const rt = Number(me.rating ?? me.rating_avg ?? me.average_rating ?? me.avgRating);
+        document.getElementById('ratingVal').innerHTML = rt > 0 ? '<i class="bi bi-star-fill dz-star"></i> ' + rt.toFixed(1) : '—';
       } catch (e) {
         if (e.status === 401) logout();
       }
@@ -115,7 +96,7 @@
         await Api.driver.setOnline(next);
         isOnline = next;
         updateBadge();
-        document.getElementById('statusText').textContent = isOnline ? 'Available for rides' : 'Offline';
+        document.getElementById('statusText').textContent = isOnline ? 'Online' : 'Offline';
         showToast(isOnline ? 'You are online' : 'You are offline');
         if (isOnline) {
           // Try share a sample location (Stone Town)
@@ -144,10 +125,11 @@
           const dropoff = val(r, 'destinationAddress', 'destination_address', 'dropoffAddress', 'dropoff_address') || 'Drop-off location';
           const type = val(r, 'rideType', 'ride_type');
           const fare = val(r, 'fare', 'final_fare', 'finalFare', 'estimated_fare', 'estimatedFare');
-          return `<div class="px-3 py-3 border-bottom d-flex justify-content-between align-items-center">
-            <div><div class="fw-semibold small">${esc(pickup)} → ${esc(dropoff)}</div>
-              <div class="text-muted" style="font-size:0.75rem">${esc(String(type).toUpperCase())} · ${formatMoney(fare || 0)}</div></div>
-            <button class="btn btn-aqua btn-sm" onclick="accept('${esc(id)}')">Accept</button>
+          const masked = r.masked ? ' ' + dzPill('Settlement required', 'warning') : '';
+          return `<div class="px-3 py-3 border-bottom d-flex justify-content-between align-items-center gap-2">
+            <div class="min-w-0"><div class="fw-semibold small">${esc(pickup)} → ${esc(dropoff)}${masked}</div>
+              <div class="text-muted" style="font-size:0.75rem">${esc(String(type).toUpperCase())} · ${formatMoneyExact(fare || 0)}</div></div>
+            <button class="btn btn-aqua btn-sm" onclick="accept('${esc(id)}')"${r.masked ? ' disabled' : ''}>Accept</button>
           </div>`;
         }).join('');
       } catch (e) {
@@ -178,8 +160,8 @@
           if (Number.isNaN(date.getTime())) return false;
           return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Dar_es_Salaam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date) === todayKey;
         });
-        const todayAmount = todayRow ? (todayRow.driver_share ?? todayRow.driverShare ?? todayRow.gross ?? 0) : 0;
-        document.getElementById('todayEarn').textContent = formatMoney(todayAmount);
+        const todayAmount = todayRow ? moneyNum(todayRow.driver_share ?? todayRow.driverShare ?? 0) : 0;
+        document.getElementById('todayEarn').textContent = formatMoneyExact(todayAmount);
         document.getElementById('rideCount').textContent = String(todayRow ? (todayRow.rides ?? todayRides.length) : todayRides.length);
       } catch (err) {
         console.error('Could not load driver earnings/history:', err);
@@ -188,10 +170,28 @@
       }
     }
 
+    // Same warning the app shows when commission settlement is required.
+    async function loadSettlementAlert() {
+      const host = document.getElementById('settleAlert');
+      try {
+        const f = await Api.driver.finance();
+        const owed = moneyNum(f.commissionOwed);
+        const blocked = f.blocked === true;
+        if (owed <= 0 && !blocked) { host.innerHTML = ''; return; }
+        host.innerHTML = '<div class="dz-alert' + (blocked ? ' dz-alert-danger' : '') + '"><i class="bi bi-exclamation-triangle-fill"></i>' +
+          '<div><b>Settlement required</b><div class="dz-sub">You have reached the ' + esc(formatMoneyExact(moneyNum(f.threshold || 60000))) +
+          ' earning threshold. Amount owed to ZenjiGO: ' + esc(formatMoneyExact(owed)) + '. Settle the balance before accepting new rides.</div></div>' +
+          '<a class="btn btn-aqua btn-sm" href="earnings.html">Go to payment</a></div>';
+      } catch (_) { host.innerHTML = ''; }
+    }
+
     loadProfile();
     loadRequests();
     loadEarnings();
+    loadSettlementAlert();
     setInterval(loadRequests, 12000);
+    setInterval(loadEarnings, 60000);
+    setInterval(loadSettlementAlert, 60000);
   </script>
   <script src="../js/driver-ui.js"></script>
   <script>showResumeBanner('driver');</script>

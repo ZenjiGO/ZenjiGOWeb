@@ -80,7 +80,7 @@
       const r = ride, st = String(r.status).toLowerCase();
       const due = r.amount_due != null ? r.amount_due : r.estimated_fare;
       $('info').innerHTML =
-        '<div class="d-flex justify-content-between align-items-center mb-2"><span class="status-badge status-active">' + esc(st) + '</span><strong>' + formatMoney(due) + '</strong></div>' +
+        '<div class="d-flex justify-content-between align-items-center mb-2"><span class="status-badge status-active">' + esc(st) + '</span><strong>' + formatMoneyExact(due) + '</strong></div>' +
         '<div class="mb-1"><i class="bi bi-circle-fill text-success me-2" style="font-size:.5rem"></i>' + esc(r.pickup_address || 'Pickup') + '</div>' +
         '<div class="mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i>' + esc(r.destination_address || 'Destination') + '</div>' +
         '<div class="small text-muted">' + esc(String(r.ride_type || '').toUpperCase()) + ' · ' + esc(r.ride_code || ('Ride #' + id)) + '</div>' +
@@ -90,7 +90,7 @@
       if (st === 'cancelled') { stopAll(); showToast(r.cancel_reason || 'This ride was cancelled.', 'warning'); setTimeout(() => location.href = 'requests.html', 1800); return; }
       if (st === 'completed') {
         stopAll();
-        const share = r.driver_earnings != null ? ' Your share: ' + formatMoney(r.driver_earnings) + '.' : '';
+        const share = r.driver_earnings != null ? ' Your share: ' + formatMoneyExact(r.driver_earnings) + '.' : '';
         $('stepTitle').textContent = 'Trip completed';
         $('stepHint').textContent = 'Payment received.' + share;
         $('pinWrap').classList.add('d-none');
@@ -107,9 +107,9 @@
       else if (st === 'started') {
         const ps = r.payment_status;
         title = 'Waiting for payment';
-        if (ps === 'awaiting_cash') { hint = 'The rider is paying ' + formatMoney(due) + ' in cash. Confirm once you have received it.'; btns.push(['cash', 'Cash received — end trip', true]); }
+        if (ps === 'awaiting_cash') { hint = 'The rider is paying ' + formatMoneyExact(due) + ' in cash. Confirm once you have received it.'; btns.push(['cash', 'Cash received — end trip', true]); }
         else if (ps === 'processing') hint = 'The rider is approving a mobile-money payment. The trip ends automatically.';
-        else hint = 'The rider is choosing how to pay ' + formatMoney(due) + '. This updates automatically.';
+        else hint = 'The rider is choosing how to pay ' + formatMoneyExact(due) + '. This updates automatically.';
       }
       $('stepTitle').textContent = title; $('stepHint').textContent = hint;
       $('pinWrap').classList.toggle('d-none', !pin);

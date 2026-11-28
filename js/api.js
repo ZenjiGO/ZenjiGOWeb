@@ -333,6 +333,29 @@ const Api = (() => {
       data('POST', '/driver/payout', {
         body: { amount, method, ...(accountDetails ? { accountDetails } : {}) }
       }),
+    /** Withdrawable balance + payout request history. Returns null on an older server that lacks the endpoint. */
+    payouts: async () => { try { return await data('GET', '/driver/payouts'); } catch (_) { return null; } },
+    reviews: () => data('GET', '/driver/reviews'),
+    changeRequests: () => data('GET', '/driver/change-requests'),
+    requestProfileChange: (field, newValue, reason) =>
+      data('POST', '/driver/change-requests/profile', { body: { field, newValue, ...(reason ? { reason } : {}) } }),
+    requestVehicleChange: (body) => data('POST', '/driver/change-requests/vehicle', { body }),
+    /** Multipart: file = File, fields = { documentType, reason, expiresAt } */
+    requestDocumentChange: (file, fields) => {
+      const form = new FormData();
+      Object.entries(fields || {}).forEach(([k, v]) => { if (v != null && v !== '') form.append(k, v); });
+      form.append('document', file);
+      return data('POST', '/driver/change-requests/document', { body: form, isForm: true });
+    },
+    /** Phone change: SMS code goes to the NEW number; verifying it files the change request automatically. */
+    sendPhoneChangeOtp: (phone) => data('POST', '/driver/phone-change/send-otp', { body: { phone } }),
+    verifyPhoneChangeOtp: (phone, code) => data('POST', '/driver/phone-change/verify-otp', { body: { phone, code } }),
+    updateProfilePhoto: (file) => {
+      const form = new FormData();
+      form.append('photo', file);
+      return data('POST', '/driver/profile-photo', { body: form, isForm: true });
+    },
+    removeProfilePhoto: () => data('DELETE', '/driver/profile-photo'),
     conversations: () => data('GET', '/driver/chat'),
     openSupport: () => data('POST', '/driver/chat/support'),
     messages: (id) => data('GET', `/driver/chat/${id}/messages`),
